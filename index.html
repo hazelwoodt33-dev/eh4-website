@@ -945,10 +945,11 @@ $('gallery').hidden=!PHOTOS.length;
 
 })();
 var BG={}; // permanent photos for each reward level
-['tier0','tier750','tier1','tier2','tier3','tier4','tier25','tier5'].forEach(function(k){BG[k]='img/trophy-crop.jpg'});
+BG.tier5=BG.tier25='img/elijah-trophy-mk.jpg';BG.tier4=BG.tier3='img/elijah-celebrates.jpg';BG.tier2=BG.tier1='img/hero-car.jpg';BG.tier750=BG.tier0='img/trophy-crop.jpg';
+var BGPOS={'img/elijah-trophy-mk.jpg':'center 30%','img/elijah-celebrates.jpg':'center 12%','img/hero-car.jpg':'center 55%','img/trophy-crop.jpg':'center center'};
 var level=7,PK={1000:'tier0',750:'tier750',500:'tier1',250:'tier2',100:'tier3',50:'tier4',25:'tier25',10:'tier5'},TA=[1000,750,500,250,100,50,25,10];
 function get(k){return BG[k]}
-var flip=0;function pic(i){level=i;var p=document.getElementById('pic');if(!p)return;var v=get(PK[TA[i]]),L=p.querySelectorAll('i');flip=1-flip;L[flip].style.backgroundImage=v?'url('+v+')':'none';L[flip].classList.add('on');L[1-flip].classList.remove('on');document.getElementById('pict').style.opacity=v?0:1;document.getElementById('ptag').textContent='Level '+(8-i)+' of 8';document.getElementById('pamt').textContent='£'+TA[i].toLocaleString('en-GB');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
+var flip=0;function pic(i){level=i;var p=document.getElementById('pic');if(!p)return;var v=get(PK[TA[i]]),L=p.querySelectorAll('i');flip=1-flip;L[flip].style.backgroundImage=v?'url('+v+')':'none';L[flip].style.backgroundPosition=BGPOS[v]||'center';L[flip].classList.add('on');L[1-flip].classList.remove('on');document.getElementById('pict').style.opacity=v?0:1;document.getElementById('ptag').textContent='Level '+(8-i)+' of 8';document.getElementById('pamt').textContent='£'+TA[i].toLocaleString('en-GB');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
 function paint(){document.querySelectorAll('[data-bg]').forEach(function(el){var v=get(el.dataset.bg);if(v){el.style.background='linear-gradient(#000a,#000a),url('+v+') center/cover';el.style.color='#fff'}});pic(level)}
 paint();
 (function(){var row=document.querySelector('.tiers'),cards=row.children,n=0,hold=false,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
