@@ -1,25 +1,32 @@
-// Team EH4 payment helper (Cloudflare Worker)
-// Creates a Stripe Checkout Session for the card form embedded on teameh4.com.
-// Needs ONE secret set in Cloudflare: STRIPE_SECRET_KEY (a restricted live key, rk_live_...).
+// Team EH4 payment + grid helper (Cloudflare Worker)
+//
+// Needs, in Cloudflare (Worker -> Settings / Bindings):
+//   STRIPE_SECRET_KEY  secret   restricted live key (rk_live_...)
+//   ADMIN_KEY          secret   a long password the family chooses, for admin.html
+//   PROFILES           KV namespace binding (stores backer helmets, names, messages)
 // No keys are stored in this file.
 
-const PRODUCT = 'prod_VodAILYQ6fRqPL'; // "Back EH4 – Elijah Hazelwood's 2027 season"
+const PRODUCT = 'prod_VodAILYQ6fRqPL';             // "Back EH4 – Elijah Hazelwood's 2027 season"
+const PAYMENT_LINK = 'plink_1UmzucRrZhiX8b1OnKQdruEa';
 const ALLOWED = ['https://teameh4.com', 'https://www.teameh4.com'];
 const SITE = 'https://teameh4.com';
 const COUNTRIES = ['GB', 'IE', 'NL', 'BE', 'FR', 'DE', 'ES', 'IT', 'US', 'CA', 'AU', 'NZ'];
 const LEVELS = [[1000, 'Lead Partner'], [750, 'Podium Finish'], [500, 'Race Weekend'], [250, 'Team Kit'],
   [100, 'On the Grid'], [50, 'Signed Up'], [25, 'Fan Club'], [10, 'Pink Flag']];
+const levelFor = a => (LEVELS.find(l => a >= l[0]) || LEVELS[LEVELS.length - 1])[1];
 
 function cors(origin) {
   return {
     'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
     'Vary': 'Origin',
   };
 }
-function json(data, status, origin) {
-  return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
+function json(data, status, origin, extra) {
+  return new Response(JSON.stringify(data), {
+    status, headers: { 'Content-Type': 'application/json', ...cors(origin), ...(extra || {}) },
+  });
 }
 async function stripe(env, method, path, params) {
   const res = await fetch('https://api.stripe.com/v1/' + path, {
@@ -29,16 +36,51 @@ async function stripe(env, method, path, params) {
   });
   return { ok: res.ok, data: await res.json() };
 }
+async function shortId(s) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(h)].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function clean(s, max) {
+  return String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+const COLOUR = /^#[0-9a-fA-F]{6}$/;
+const SID = /^cs_(live|test)_[A-Za-z0-9]+$/;
+
+// Look up a Checkout Session and check it is a paid EH4 payment
+async function paidSession(env, sid) {
+  if (!SID.test(sid || '')) return { error: 'Bad session id', code: 400 };
+  const r = await stripe(env, 'GET', 'checkout/sessions/' + sid);
+  if (!r.ok) return { error: 'Payment not found', code: 404 };
+  const s = r.data;
+  const ours = (s.metadata && s.metadata.site === 'teameh4.com') || s.payment_link === PAYMENT_LINK;
+  if (!ours) return { error: 'Payment not found', code: 404 };
+  if (s.status !== 'complete' || s.payment_status !== 'paid') return { error: 'Payment not finished', code: 402 };
+  const field = k => (s.custom_fields || []).find(f => f.key === k) || {};
+  const amount = Math.round((s.amount_total || 0) / 100);
+  return {
+    amount, level: levelFor(amount),
+    gridname: (field('gridname').text || {}).value || '',
+    showname: (field('showname').dropdown || {}).value || '',
+  };
+}
+async function getApproved(env) {
+  return (await env.PROFILES.get('approved', 'json')) || [];
+}
+function isAdmin(request, env) {
+  const k = request.headers.get('X-Admin-Key') || '';
+  return env.ADMIN_KEY && k.length >= 8 && k === env.ADMIN_KEY;
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
+    const path = url.pathname;
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'Payment helper is not set up yet.' }, 500, origin);
 
-    // Create a session: POST /session  { amount: 10..1000 (whole pounds) }
-    if (url.pathname === '/session' && request.method === 'POST') {
+    // ---- Payments: POST /session { amount } -> client secret for the embedded form
+    if (path === '/session' && request.method === 'POST') {
       if (origin && !ALLOWED.includes(origin)) return json({ error: 'Not allowed' }, 403, origin);
       let body = {};
       try { body = await request.json(); } catch (e) {}
@@ -46,7 +88,7 @@ export default {
       if (!Number.isFinite(amount) || amount < 10 || amount > 1000) {
         return json({ error: 'Please choose an amount from £10 to £1,000.' }, 400, origin);
       }
-      const level = LEVELS.find(l => amount >= l[0])[1];
+      const level = levelFor(amount);
       const p = {
         'mode': 'payment',
         'ui_mode': 'embedded_page',
@@ -69,7 +111,7 @@ export default {
         'custom_fields[1][dropdown][options][0][value]': 'yes',
         'custom_fields[1][dropdown][options][1][label]': 'No, keep me anonymous',
         'custom_fields[1][dropdown][options][1][value]': 'no',
-        'custom_text[submit][message]': "Thank you for backing Elijah's 2027 season! We'll use your address to send any rewards for your level.",
+        'custom_text[submit][message]': "Thank you for backing Elijah's 2027 season! Next you can design your helmet for the EH4 grid.",
         'return_url': SITE + '/?session_id={CHECKOUT_SESSION_ID}#sponsor',
         'metadata[level]': level,
         'metadata[amount_gbp]': String(amount),
@@ -82,13 +124,93 @@ export default {
       return json({ clientSecret: r.data.client_secret }, 200, origin);
     }
 
-    // Check a finished session: GET /status?session_id=cs_...
-    if (url.pathname === '/status' && request.method === 'GET') {
-      const id = url.searchParams.get('session_id') || '';
-      if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return json({ error: 'Bad session id' }, 400, origin);
-      const r = await stripe(env, 'GET', 'checkout/sessions/' + id);
+    // ---- Payment status (kept for compatibility): GET /status?session_id=
+    if (path === '/status' && request.method === 'GET') {
+      const sid = url.searchParams.get('session_id') || '';
+      if (!SID.test(sid)) return json({ error: 'Bad session id' }, 400, origin);
+      const r = await stripe(env, 'GET', 'checkout/sessions/' + sid);
       if (!r.ok) return json({ error: 'Not found' }, 404, origin);
       return json({ status: r.data.status, amount: r.data.amount_total }, 200, origin);
+    }
+
+    if (!env.PROFILES) return json({ error: 'Grid storage is not set up yet.' }, 500, origin);
+
+    // ---- Public grid: GET /profiles -> approved backers
+    if (path === '/profiles' && request.method === 'GET') {
+      return json({ backers: await getApproved(env) }, 200, origin, { 'Cache-Control': 'public, max-age=60' });
+    }
+
+    // ---- Backer's own profile: GET /profile?session_id=
+    if (path === '/profile' && request.method === 'GET') {
+      const sid = url.searchParams.get('session_id') || '';
+      const s = await paidSession(env, sid);
+      if (s.error) return json({ error: s.error }, s.code, origin);
+      const existing = await env.PROFILES.get('p:' + sid, 'json');
+      return json({ paid: true, amount: s.amount, level: s.level, gridname: s.gridname, showname: s.showname,
+        profile: existing ? { name: existing.name, message: existing.message, c1: existing.c1, c2: existing.c2, status: existing.status } : null }, 200, origin);
+    }
+
+    // ---- Save profile: POST /profile { session_id, name, message, c1, c2 }
+    if (path === '/profile' && request.method === 'POST') {
+      if (origin && !ALLOWED.includes(origin)) return json({ error: 'Not allowed' }, 403, origin);
+      let b = {};
+      try { b = await request.json(); } catch (e) {}
+      const sid = String(b.session_id || '');
+      const s = await paidSession(env, sid);
+      if (s.error) return json({ error: s.error }, s.code, origin);
+      const name = clean(b.name, 20);
+      const message = clean(b.message, 140);
+      const c1 = String(b.c1 || ''), c2 = String(b.c2 || '');
+      if (name.length < 2) return json({ error: 'Please add a display name (2 to 20 characters).' }, 400, origin);
+      if (!COLOUR.test(c1) || !COLOUR.test(c2)) return json({ error: 'Please pick two helmet colours.' }, 400, origin);
+      const existing = await env.PROFILES.get('p:' + sid, 'json');
+      if (existing && existing.status === 'approved') {
+        return json({ error: 'Your helmet is already on the grid. Contact the team to change it.' }, 409, origin);
+      }
+      const rec = { id: await shortId(sid), sid, name, message, c1: c1.toLowerCase(), c2: c2.toLowerCase(),
+        amount: s.amount, level: s.level, ts: Date.now(), status: 'pending' };
+      await env.PROFILES.put('p:' + sid, JSON.stringify(rec));
+      return json({ ok: true, status: 'pending' }, 200, origin);
+    }
+
+    // ---- Admin (admin.html): list and approve/reject
+    if (path.startsWith('/admin/')) {
+      if (!isAdmin(request, env)) return json({ error: 'Wrong admin password' }, 401, origin);
+      if (path === '/admin/profiles' && request.method === 'GET') {
+        const out = [];
+        let cursor;
+        do {
+          const l = await env.PROFILES.list({ prefix: 'p:', cursor });
+          for (const k of l.keys) {
+            const v = await env.PROFILES.get(k.name, 'json');
+            if (v) out.push({ id: v.id, name: v.name, message: v.message, c1: v.c1, c2: v.c2, amount: v.amount, level: v.level, ts: v.ts, status: v.status, key: k.name });
+          }
+          cursor = l.list_complete ? null : l.cursor;
+        } while (cursor);
+        out.sort((a, b) => b.ts - a.ts);
+        return json({ profiles: out }, 200, origin);
+      }
+      if (path === '/admin/decide' && request.method === 'POST') {
+        let b = {};
+        try { b = await request.json(); } catch (e) {}
+        const key = String(b.key || '');
+        const action = String(b.action || '');
+        if (!key.startsWith('p:') || !['approve', 'reject', 'remove'].includes(action)) return json({ error: 'Bad request' }, 400, origin);
+        const rec = await env.PROFILES.get(key, 'json');
+        if (!rec) return json({ error: 'Not found' }, 404, origin);
+        let list = (await getApproved(env)).filter(x => x.id !== rec.id);
+        if (action === 'approve') {
+          rec.status = 'approved';
+          list.push({ id: rec.id, name: rec.name, message: rec.message, c1: rec.c1, c2: rec.c2, amount: rec.amount, level: rec.level, ts: rec.ts });
+          list.sort((a, b) => a.ts - b.ts); // grid order = order they backed
+        } else {
+          rec.status = action === 'reject' ? 'rejected' : 'removed';
+        }
+        await env.PROFILES.put(key, JSON.stringify(rec));
+        await env.PROFILES.put('approved', JSON.stringify(list));
+        return json({ ok: true, status: rec.status, onGrid: list.length }, 200, origin);
+      }
+      return json({ error: 'Not found' }, 404, origin);
     }
 
     return json({ ok: true, service: 'Team EH4 payments' }, 200, origin);

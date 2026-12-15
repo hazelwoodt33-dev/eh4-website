@@ -454,6 +454,66 @@ html{scroll-padding-top:80px}
 #paymsg:empty{display:none}
 .paynote{font-size:.78rem;opacity:.6;margin:.7rem 0 0;text-align:center}
 body.paying{overflow:hidden}
+/* helmet profiles */
+.profcard{width:min(520px,100%)}
+.phelm{width:min(230px,60%);margin:.2rem auto .6rem;filter:drop-shadow(0 10px 18px #000a)}
+.plab{display:flex;justify-content:space-between;font-weight:700;margin:.8rem 0 .35rem;font-size:.9rem}
+.plab span{font-weight:400;opacity:.6}
+.pin{width:100%;box-sizing:border-box;background:#0b0b0b;border:1px solid #ffffff33;border-radius:8px;color:#fff;font:inherit;padding:.65rem .75rem;resize:vertical}
+.pin:focus{outline:2px solid #ff6b90;border-color:transparent}
+.sws{display:flex;flex-wrap:wrap;gap:.45rem}
+.sw{width:2rem;height:2rem;border-radius:50%;border:2px solid #ffffff44;cursor:pointer;padding:0}
+.sw.on{outline:3px solid #ff6b90;outline-offset:2px;border-color:#fff}
+.sws input[type=color]{width:2rem;height:2rem;border-radius:50%;border:2px dashed #ffffff88;background:none;padding:0;cursor:pointer}
+.sws input.on{outline:3px solid #ff6b90;outline-offset:2px}
+.pnote{font-size:.8rem;opacity:.65;margin:.6rem 0 0}
+.perr{color:#ff8fab;min-height:1.2em;margin:.4rem 0}
+.pbtns{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#profdone{text-align:center}
+#slots .av.helm{background:none;border-radius:0;box-shadow:none;width:48px;height:40px}
+#slots .av.helm svg{width:100%;height:100%;display:block}
+.gtip{position:fixed;z-index:300;max-width:260px;background:#0b0b0b;border:1px solid #ff6b90;border-radius:10px;padding:.6rem .75rem;font-size:.88rem;box-shadow:0 10px 30px #000b;pointer-events:none}
+.gtip b{display:block;color:#ff6b90;margin-bottom:.15rem}
+.gtip q{display:block;font-style:italic}
+.racebar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.racebar span{font-size:.85rem;opacity:.7}
+/* race */
+.race{position:fixed;inset:0;z-index:250;background:#08080a;display:flex;flex-direction:column;color:#fff}
+.racetop{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid #ffffff1c;flex-wrap:wrap}
+.racetop h3{margin:.3rem 0 0;font-family:"gear-wide",sans-serif;font-size:clamp(1rem,3vw,1.3rem)}
+.racestat{margin-left:auto;font:900 clamp(.9rem,2.6vw,1.2rem)/1 "gear-wide-ultra","gear-wide",Arial,sans-serif;color:#ff6b90}
+.racebtns{display:flex;gap:.5rem;align-items:center}
+.racebody{flex:1;display:flex;min-height:0}
+.racewrap{position:relative;flex:1;min-width:0}
+#rc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.rside{width:250px;border-left:1px solid #ffffff1c;display:flex;flex-direction:column;min-height:0}
+.rsh{margin:0;padding:.7rem 1rem;font-weight:700;font-size:.85rem;opacity:.75}
+.rboard{list-style:none;margin:0;padding:0 .5rem .8rem;overflow-y:auto;flex:1}
+.rboard li{display:grid;grid-template-columns:2rem 34px 1fr;align-items:center;gap:.5rem;padding:.3rem .4rem;border-radius:6px;font-size:.85rem;cursor:pointer}
+.rboard li:hover,.rboard li.sel{background:#ff6b9026}
+.rboard li b{font-family:"gear-wide-ultra","gear-wide",Arial,sans-serif;color:#ffffffaa;font-size:.8rem}
+.rboard li:nth-child(-n+3) b{color:#ff6b90}
+.rboard li svg{width:34px;height:28px;display:block}
+.rboard li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rboard li.ghost{opacity:.5}
+.rlights{position:absolute;top:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;padding:.5rem .7rem;background:#000c;border-radius:10px;transition:opacity .4s}
+.rlights i{width:1.4rem;height:1.4rem;border-radius:50%;background:#2a0a0a;box-shadow:inset 0 0 0 2px #000}
+.rlights i.on{background:#ff2a2a;box-shadow:0 0 14px #ff2a2a}
+.rlights.out{opacity:0}
+.rinfo{position:absolute;left:1rem;bottom:1rem;max-width:min(340px,calc(100% - 2rem));background:#131316ee;border:1px solid #ff6b90;border-radius:12px;padding:.7rem .9rem;display:grid;grid-template-columns:64px 1fr;gap:.7rem;align-items:center}
+.rinfo svg{width:64px;display:block}
+.rinfo b{color:#ff6b90}
+.rinfo p{margin:.2rem 0 0;font-size:.88rem}
+.rres{position:absolute;inset:0;display:grid;place-items:center;background:#000b;padding:1rem}
+.rres>div{background:#131316;border:1px solid #ffffff1c;border-radius:14px;padding:1.2rem;text-align:center;width:min(560px,100%)}
+.rres h3{font-family:"gear-wide-ultra","gear-wide",sans-serif;margin:.4rem 0 1rem}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:.6rem;margin-bottom:1rem}
+.podium div{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.85rem}
+.podium svg{width:70%;max-width:110px}
+.podium i{display:block;width:100%;background:#ff6b90;color:#0b0b0b;font:900 1.2rem/1 "gear-wide-ultra","gear-wide",Arial,sans-serif;font-style:normal;padding:.5rem 0;border-radius:6px 6px 0 0}
+.podium .p1 i{height:5rem}.podium .p2 i{height:3.5rem;background:#fff}.podium .p3 i{height:2.5rem;background:#c9c9cf}
+body.racing{overflow:hidden}
+@media(max-width:760px){.racebody{flex-direction:column}.rside{width:auto;border-left:0;border-top:1px solid #ffffff1c;max-height:30vh}.racestat{order:3;margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -549,12 +609,27 @@ body.paying{overflow:hidden}
 <p id="gnote" hidden style="font-size:.85rem;opacity:.75;margin-top:.5rem">Secure payment by Stripe. Enter <b id="gamt2">£10</b> on the next page, and tell us the name to show on the grid.</p>
 </div>
 <div>
-<h3>The EH4 starting grid</h3><p>Every backer gets a spot on the grid.</p><div class="gridhead"><div><b>EH4 STARTING GRID</b><br><span>2027 Ginetta Junior Championship</span></div><div><strong id="gcount">0</strong><span>backers on the grid</span></div></div><ol id="slots"></ol>
-<p id="who" aria-live="polite">Scroll the grid and tap a spot.</p>
+<h3>The EH4 starting grid</h3><p>Every backer designs a helmet and gets a spot on the grid.</p><div class="gridhead"><div><b>EH4 STARTING GRID</b><br><span>2027 Ginetta Junior Championship</span></div><div><strong id="gcount">0</strong><span>backers on the grid</span></div></div><ol id="slots"></ol>
+<p id="who" aria-live="polite">Hover over or tap a helmet to read their message.</p>
+<p class="racebar"><button class="btn" id="raceopen">Watch the EH4 race</button><span>Open the big grid and watch every backer race their helmet round the circuit.</span></p>
 </div>
 </div>
 <p style="margin-top:2rem">Sponsorship enquiries are handled by Elijah’s parents. Contact details coming soon.</p>
 </section>
+<div class="paybox" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profh"><div class="paycard profcard"><div class="payhead"><div><span class="tag">You're on the grid</span><h3 id="profh">Design your helmet</h3><p id="proflvl">Thank you for backing EH4</p></div><button class="payx" id="profx" aria-label="Close">&times;</button></div>
+<div id="profform"><div class="phelm" id="phelm"></div>
+<label class="plab" for="pname">Display name</label><input id="pname" class="pin" maxlength="20" placeholder="e.g. Sam T." autocomplete="nickname">
+<p class="plab">Main colour</p><div class="sws" id="sw1"></div>
+<p class="plab">Stripe colour</p><div class="sws" id="sw2"></div>
+<label class="plab" for="pmsg">Message for Elijah <span id="pcount">0/140</span></label><textarea id="pmsg" class="pin" maxlength="140" rows="3" placeholder="Good luck this season!"></textarea>
+<p class="pnote">Your message shows when people hover over or tap your helmet. The team checks every helmet before it goes on the grid.</p>
+<p class="perr" id="perr" aria-live="polite"></p>
+<p class="pbtns"><button class="btn" id="psave">Put my helmet on the grid</button><button class="q" id="pskip">Maybe later</button></p></div>
+<div id="profdone" hidden><div class="phelm" id="phelm2"></div><h3>Helmet sent to the team</h3><p>Thanks! Once the team has checked it, your helmet joins the EH4 grid and races in the EH4 race.</p><p><button class="btn" id="pdone">Back to the site</button></p></div>
+</div></div>
+<div class="race" id="race" hidden role="dialog" aria-modal="true" aria-labelledby="raceh"><div class="racetop"><div><span class="tag">EH4 Grand Prix</span><h3 id="raceh">The EH4 race</h3></div><div class="racestat" id="rstat" aria-live="polite">On the grid</div><div class="racebtns"><button class="q" id="rnames" aria-pressed="true">Names</button><button class="q" id="ragain">Restart</button><button class="payx" id="rx" aria-label="Close race">&times;</button></div></div>
+<div class="racebody"><div class="racewrap" id="rwrap"><canvas id="rc" aria-label="Backers racing their helmets around the EH4 circuit"></canvas><div class="rlights" id="rlights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="rinfo" id="rinfo" hidden></div><div class="rres" id="rres" hidden></div></div><div class="rside"><p class="rsh">Running order</p><ol class="rboard" id="rboard"></ol></div></div></div>
+<div class="gtip" id="gtip" hidden role="tooltip"></div>
 <div class="paybox" id="paybox" hidden role="dialog" aria-modal="true" aria-labelledby="payh"><div class="paycard"><div class="payhead"><div><span class="tag">Back EH4</span><h3 id="payh">Back EH4 with <span id="payamt">£10</span></h3><p id="paylvl">Pink Flag</p></div><button class="payx" id="payx" aria-label="Close">&times;</button></div><div id="paymsg" aria-live="polite">Loading secure payment…</div><div id="checkout"></div><p class="paynote">Payments are processed securely by Stripe. Card details never touch this site.</p></div></div>
 
 <section id="follow" class="soft"><span class="tag">Follow</span><h2>Follow Team EH4</h2>
@@ -586,6 +661,27 @@ function tick(){var r=cur(),now=new Date();
  cd.innerHTML=[[Math.floor(d/864e5),'Days'],[Math.floor(d/36e5%24),'Hours'],[Math.floor(d/6e4%60),'Minutes'],[Math.floor(d/1e3%60),'Seconds']].map(function(x){return '<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>'}).join('')}
 tick();setInterval(tick,1000)})();
 (function(){
+// EH4 helmet: one design, two colours, name on the side
+function eh4Esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function eh4Lum(h){var n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
+function eh4Helmet(c1,c2,name,uid){uid=uid||('h'+Math.random().toString(36).slice(2,8));var txt=eh4Lum(c2)>.55?'#111':'#fff';var nm=eh4Esc(String(name||'').toUpperCase().slice(0,14));
+var fs=nm.length>10?7.2:nm.length>7?8.6:10;
+return '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Helmet">'+
+'<defs><clipPath id="'+uid+'c"><path d="M12 68C9 38 30 10 64 10c30 0 48 21 48 47v14c0 8-6 14-14 14H28c-9 0-15-7-16-17z"/></clipPath>'+
+'<linearGradient id="'+uid+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>'+
+'<linearGradient id="'+uid+'v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a44"/><stop offset=".6" stop-color="#0c0c10"/><stop offset="1" stop-color="#26262e"/></linearGradient></defs>'+
+'<g clip-path="url(#'+uid+'c)"><rect width="120" height="100" fill="'+c1+'"/>'+
+'<path d="M4 62C14 30 40 16 74 18L84 30C54 26 34 40 24 70Z" fill="'+c2+'"/>'+
+'<path d="M0 72h120v16H0z" fill="'+c2+'"/>'+
+'<path d="M0 70h120v2.2H0z" fill="#fff" opacity=".55"/>'+
+'<rect width="120" height="100" fill="url(#'+uid+'s)"/></g>'+
+'<path d="M12 68C9 38 30 10 64 10c30 0 48 21 48 47v14c0 8-6 14-14 14H28c-9 0-15-7-16-17z" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>'+
+'<path d="M62 36c16-5 36-2 48 8v15c-14 4-32 4-46-1-6-6-7-16-2-22z" fill="url(#'+uid+'v)" stroke="#000" stroke-width="1.6"/>'+
+'<path d="M68 40c10-3 22-2 32 2" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>'+
+'<circle cx="62" cy="47" r="2.6" fill="#222" stroke="#000" stroke-opacity=".5"/>'+
+(nm?'<text x="52" y="82.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="'+fs+'" letter-spacing=".4" fill="'+txt+'">'+nm+'</text>':'')+
+'</svg>'}
+
 // Family: paste your payment link here, and add each backer (with their OK) after they pay
 var PAY_LINK='https://buy.stripe.com/fZu7sNbobe4O0pY1xD9k400';
 // In-page card form: fill both in to switch it on (until then the button opens PAY_LINK)
@@ -616,18 +712,131 @@ loadStripe().then(function(stripe){var opts={fetchClientSecret:function(){return
 var init=stripe.initEmbeddedCheckout||stripe.createEmbeddedCheckoutPage;return init.call(stripe,opts)}).then(function(c){if($('paybox').hidden){try{c.destroy()}catch(e){}return}ck=c;$('paymsg').textContent='';c.mount('#checkout')}).catch(function(){$('paymsg').innerHTML='';var a=document.createElement('a');a.href=PAY_LINK;a.target='_blank';a.rel='noopener';a.className='btn';a.textContent='Open secure Stripe payment page';var tx=document.createElement('p');tx.textContent='The payment form could not load here. You can still pay on Stripe’s page:';$('paymsg').append(tx,a)})}
 if(EMBED){$('give').removeAttribute('target');$('give').addEventListener('click',function(e){e.preventDefault();openPay()})}
 $('payx').onclick=closePay;$('paybox').addEventListener('click',function(e){if(e.target===this)closePay()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('paybox').hidden)closePay()});
+// ---- Thank you + helmet profile after payment
 var sid=(location.search.match(/[?&]session_id=(cs_[A-Za-z0-9_]+)/)||[])[1];
-if(/[?&]thanks=1/.test(location.search)||sid){var ty=document.createElement('div');ty.setAttribute('role','status');ty.style.cssText='position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;background:#ff6b90;color:#0b0b0b;padding:.9rem 1.3rem;border-radius:12px;font-weight:700;max-width:92vw;text-align:center;box-shadow:0 8px 30px #0008;cursor:pointer';ty.textContent='Thank you for backing EH4! Your spot on the grid is on its way.';ty.onclick=function(){ty.remove()};document.body.appendChild(ty);setTimeout(function(){ty.remove()},9000);history.replaceState(null,'',location.pathname+location.hash)}
-var ex=false;
+var paidBack=/[?&]thanks=1/.test(location.search)||!!sid;
+if(paidBack)history.replaceState(null,'',location.pathname+location.hash);
+function toast(t,ms){var ty=document.createElement('div');ty.setAttribute('role','status');ty.style.cssText='position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:320;background:#ff6b90;color:#0b0b0b;padding:.9rem 1.3rem;border-radius:12px;font-weight:700;max-width:92vw;text-align:center;box-shadow:0 8px 30px #0008;cursor:pointer';ty.textContent=t;ty.onclick=function(){ty.remove()};document.body.appendChild(ty);setTimeout(function(){ty.remove()},ms||9000)}
+var API=PAY_API.replace(/\/$/,'');
+var SW=[['#ff6b90','EH4 pink'],['#ffffff','White'],['#111111','Black'],['#e10600','Red'],['#ff7a00','Orange'],['#ffd400','Yellow'],['#18a558','Green'],['#00b5d8','Sky blue'],['#1e5bff','Blue'],['#7a3cff','Purple'],['#c0c4cc','Silver'],['#7a4b2a','Brown']];
+var prof={c1:'#ff6b90',c2:'#ffffff'},profFocus=null;
+function profView(){$('phelm').innerHTML=eh4Helmet(prof.c1,prof.c2,$('pname').value.trim()||'Your name','pv')}
+function swatches(el,key){el.textContent='';var known=false;SW.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=s[0];b.title=s[1];b.setAttribute('aria-label',(key==='c1'?'Main colour ':'Stripe colour ')+s[1]);var on=prof[key]===s[0];if(on)known=true;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=function(){prof[key]=s[0];swatches(el,key);profView()};el.appendChild(b)});
+var cu=document.createElement('input');cu.type='color';cu.value=prof[key];cu.title='Pick any colour';cu.setAttribute('aria-label','Pick any colour');if(!known)cu.classList.add('on');cu.oninput=function(){prof[key]=cu.value;[].forEach.call(el.querySelectorAll('.sw'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});cu.classList.add('on');profView()};el.appendChild(cu)}
+function openProf(d){profFocus=document.activeElement;var p=d.profile||{};if(p.c1){prof.c1=p.c1;prof.c2=p.c2}
+$('pname').value=p.name||(d.showname==='no'?'':(d.gridname||'')).slice(0,20);$('pmsg').value=p.message||'';$('pcount').textContent=$('pmsg').value.length+'/140';
+$('proflvl').textContent='Thank you for backing EH4'+(d.level?' at '+d.level+' level':'')+'!';$('perr').textContent='';$('profform').hidden=false;$('profdone').hidden=true;
+swatches($('sw1'),'c1');swatches($('sw2'),'c2');profView();$('prof').hidden=false;document.body.classList.add('paying');setTimeout(function(){$('pname').focus()},50)}
+function closeProf(){$('prof').hidden=true;document.body.classList.remove('paying');if(profFocus&&profFocus.focus)profFocus.focus()}
+$('pname').oninput=profView;$('pmsg').oninput=function(){$('pcount').textContent=this.value.length+'/140'};
+$('profx').onclick=closeProf;$('pskip').onclick=closeProf;$('pdone').onclick=closeProf;
+$('prof').addEventListener('click',function(e){if(e.target===this)closeProf()});
+$('psave').onclick=function(){var b=this,n=$('pname').value.trim();if(n.length<2){$('perr').textContent='Please add a display name (2 to 20 characters).';$('pname').focus();return}
+b.disabled=true;b.textContent='Saving…';$('perr').textContent='';
+fetch(API+'/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,name:n,message:$('pmsg').value.trim(),c1:prof.c1,c2:prof.c2})}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw new Error(d.error||'Could not save');$('phelm2').innerHTML=eh4Helmet(prof.c1,prof.c2,n,'pd');$('profform').hidden=true;$('profdone').hidden=false;$('pdone').focus()})
+.catch(function(e){$('perr').textContent=e.message||'Something went wrong. Please try again.'}).then(function(){b.disabled=false;b.textContent='Put my helmet on the grid'})};
+if(paidBack){
+ if(sid&&API){fetch(API+'/profile?session_id='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(d){
+  if(!d.paid){toast('Thank you for backing EH4!');return}
+  if(d.profile&&d.profile.status==='approved'){toast('Thank you! Your helmet is already on the EH4 grid.');return}
+  openProf(d)}).catch(function(){toast('Thank you for backing EH4! Your spot on the grid is on its way.')})}
+ else toast('Thank you for backing EH4! Your spot on the grid is on its way.')}
+
+// ---- The grid: helmets, names and messages
+var LIVE=[],ex=false;
+function allBackers(){return LIVE.concat(BACKERS)}
+var tip=$('gtip');
+function showTip(el,b){if(!b){tip.hidden=true;return}tip.textContent='';var h=document.createElement('b');h.textContent=b.name;tip.appendChild(h);if(b.message){var q=document.createElement('q');q.textContent=b.message;tip.appendChild(q)}else{var s=document.createElement('span');s.textContent=(b.level||'EH4 backer');tip.appendChild(s)}
+tip.hidden=false;var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;var x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-10;if(y<8)y=r.bottom+10;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.hidden=true}
+$('slots').addEventListener('scroll',hideTip,{passive:true});addEventListener('scroll',hideTip,{passive:true});
 function draw(list){var o=$('slots');o.textContent='';$('gcount').textContent=list.length;
 for(var i=0;i<Math.max(30,list.length);i++){(function(i){var b=list[i],l=document.createElement('li');l.tabIndex=0;if(!b)l.className='free';
 var p=document.createElement('span');p.className='pos';p.textContent='P'+(i+1);
-var a=document.createElement('span');a.className='av';a.textContent=b?b.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2):'+';
+var a=document.createElement('span');a.className='av';
+if(b&&b.c1){a.className='av helm';a.innerHTML=eh4Helmet(b.c1,b.c2,b.name,'g'+i)}else a.textContent=b?b.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2):'+';
 var d=document.createElement('span'),nm=document.createElement('span'),sb=document.createElement('span');nm.className='nm';sb.className='sub';
 nm.textContent=b?b.name:'Your spot';var tr=b&&b.amount?tiers.find(function(x){return b.amount>=x[0]}):null;
-sb.textContent=b?(tr?tr[1]+' · £'+Number(b.amount).toLocaleString('en-GB'):(ex?'Example backer':'EH4 backer')):'Open grid slot';d.append(nm,sb);l.append(p,a,d);
-l.onclick=l.onkeydown=function(e){if(e&&e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;[].forEach.call(o.children,function(c){c.classList.remove('sel')});l.classList.add('sel');$('who').textContent=b?b.name+' is backer number '+(i+1)+' of '+list.length+' to help fund the season.'+(ex?' (Example)':''):'Spot number '+(i+1)+' is waiting for a backer.'};o.appendChild(l)})(i)}}
-draw(BACKERS);
+sb.textContent=b?(tr?tr[1]:(ex?'Example backer':'EH4 backer')):'Open grid slot';d.append(nm,sb);l.append(p,a,d);
+if(b){var info={name:b.name,message:b.message,level:tr?tr[1]+' level':'EH4 backer'};l.onmouseenter=function(){showTip(l,info)};l.onmouseleave=hideTip;l.onfocus=function(){showTip(l,info)};l.onblur=hideTip}
+l.onclick=l.onkeydown=function(e){if(e&&e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;[].forEach.call(o.children,function(c){c.classList.remove('sel')});l.classList.add('sel');$('who').textContent=b?b.name+' is backer number '+(i+1)+' of '+list.length+'.'+(b.message?' “'+b.message+'”':''):'Spot number '+(i+1)+' is waiting for a backer. Back EH4 to design your helmet for it.'};o.appendChild(l)})(i)}}
+draw(allBackers());
+if(API)fetch(API+'/profiles').then(function(r){return r.json()}).then(function(d){LIVE=(d.backers||[]).map(function(x){return{name:x.name,amount:x.amount,c1:x.c1,c2:x.c2,message:x.message}});draw(allBackers())}).catch(function(){});
+
+// ---- The EH4 race: every backer's helmet races round the circuit
+(function(){
+var C=$('rc'),X=C.getContext('2d'),wrap=$('rwrap'),open=false,raf=0,names=true,sel=null,hover=null;
+var PTS=[[.10,.72],[.09,.42],[.16,.18],[.33,.11],[.44,.24],[.55,.17],[.72,.09],[.90,.16],[.93,.38],[.82,.52],[.66,.49],[.59,.62],[.72,.74],[.88,.80],[.84,.92],[.55,.91],[.28,.90]];
+var N=1400,P=[],TAN=[],CUR=[],LEN=0,CUM=[],S0=0,track=null,sc=1,ox=0,oy=0,W=0,H=0,dpr=1,TW=0;
+function cr(p0,p1,p2,p3,t){var t2=t*t,t3=t2*t;return[.5*(2*p1[0]+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),.5*(2*p1[1]+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]}
+(function build(){var n=PTS.length,per=Math.ceil(N/n),raw=[];for(var i=0;i<n;i++)for(var k=0;k<per;k++)raw.push(cr(PTS[(i-1+n)%n],PTS[i],PTS[(i+1)%n],PTS[(i+2)%n],k/per));
+var M=raw.length,L=0;CUM=[0];for(i=1;i<=M;i++){var a=raw[i-1],b=raw[i%M];L+=Math.hypot(b[0]-a[0],b[1]-a[1]);CUM.push(L)}LEN=L;
+P=raw;for(i=0;i<M;i++){var q=raw[(i+1)%M],r=raw[(i-1+M)%M];TAN.push(Math.atan2(q[1]-r[1],q[0]-r[0]))}
+for(i=0;i<M;i++){var d=TAN[(i+6)%M]-TAN[(i-6+M)%M];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;CUR.push(Math.abs(d))}
+var best=0,bd=9;for(i=0;i<M;i++){var dd=Math.hypot(raw[i][0]-.46,raw[i][1]-.905);if(dd<bd){bd=dd;best=i}}S0=CUM[best]})();
+function at(s){s=((s%LEN)+LEN)%LEN;var lo=0,hi=P.length;while(lo<hi){var m=(lo+hi)>>1;if(CUM[m+1]<s)lo=m+1;else hi=m}var i=lo,a=P[i],b=P[(i+1)%P.length],f=(s-CUM[i])/((CUM[i+1]-CUM[i])||1);return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,t:TAN[i],c:CUR[i]}}
+function tx(p){return[ox+p[0]*sc,oy+p[1]*sc]}
+var BB=(function(){var a=[9,9,-9,-9];P.forEach(function(p){a[0]=Math.min(a[0],p[0]);a[1]=Math.min(a[1],p[1]);a[2]=Math.max(a[2],p[0]);a[3]=Math.max(a[3],p[1])});return a})();
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=wrap.clientWidth;H=wrap.clientHeight;C.width=W*dpr;C.height=H*dpr;var pad=Math.max(28,Math.min(W,H)*.07),bw=BB[2]-BB[0],bh=BB[3]-BB[1];sc=Math.min((W-2*pad)/bw,(H-2*pad)/bh);ox=(W-bw*sc)/2-BB[0]*sc;oy=(H-bh*sc)/2-BB[1]*sc;TW=Math.max(16,Math.min(44,sc*.05));drawTrack()}
+function path(g){g.beginPath();P.forEach(function(p,i){var q=tx(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath()}
+function drawTrack(){track=document.createElement('canvas');track.width=W*dpr;track.height=H*dpr;var g=track.getContext('2d');g.scale(dpr,dpr);
+var bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,'#14301c');bg.addColorStop(1,'#0a160e');g.fillStyle=bg;g.fillRect(0,0,W,H);
+g.lineJoin=g.lineCap='round';path(g);g.strokeStyle='#ffffff';g.lineWidth=TW+12;g.stroke();path(g);g.setLineDash([12,12]);g.strokeStyle='#e10600';g.lineWidth=TW+12;g.stroke();g.setLineDash([]);
+path(g);g.strokeStyle='#3a3a40';g.lineWidth=TW+2;g.stroke();path(g);g.strokeStyle='#2c2c31';g.lineWidth=TW-2;g.stroke();
+path(g);g.strokeStyle='#ffffff14';g.lineWidth=1;g.setLineDash([6,10]);g.stroke();g.setLineDash([]);
+var s=at(S0),c=tx([s.x,s.y]);g.save();g.translate(c[0],c[1]);g.rotate(s.t+Math.PI/2);var sq=TW/6;for(var r=0;r<2;r++)for(var k=0;k<6;k++){g.fillStyle=(r+k)%2?'#111':'#fff';g.fillRect(-TW/2+k*sq,-sq+r*sq,sq,sq)}g.restore();
+g.font='900 '+Math.round(sc*.09)+'px "gear-wide-ultra","gear-wide",Arial,sans-serif';g.fillStyle='#ff6b9022';g.textAlign='center';g.fillText('EH4',ox+sc*.34,oy+sc*.56);
+g.font='700 '+Math.max(10,Math.round(sc*.018))+'px Archivo,Arial,sans-serif';g.fillStyle='#ffffff66';g.fillText('START / FINISH',c[0],c[1]-TW*1.2)}
+var cars=[],state='grid',t0=0,last=0,LAPS=3,finish=[],lightT=0,maxCars=30,startedAt=0;
+function mkCars(){var bk=allBackers().filter(function(b){return b.c1}).slice();for(var i=bk.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=bk[i];bk[i]=bk[j];bk[j]=tmp}
+bk=bk.slice(0,maxCars-1);var list=[{name:'Elijah',c1:'#ff6b90',c2:'#111111',message:'Thank you for backing my 2027 season!',eh4:true,level:'Driver #4'}].concat(bk.map(function(b){var tr=b.amount?tiers.find(function(x){return b.amount>=x[0]}):null;return{name:b.name,c1:b.c1,c2:b.c2,message:b.message,level:tr?tr[1]+' level':'EH4 backer'}}));
+var ghostC=[['#3a3a40','#6c6c74']];while(list.length<10)list.push({name:'Your helmet here',c1:'#55555c',c2:'#8a8a92',ghost:true,message:'Back EH4 to put your own helmet in the race.'});
+var order=list.slice(1);for(i=order.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=order[i];order[i]=order[j];order[j]=tmp}order.splice(Math.floor(Math.random()*Math.min(4,order.length+1)),0,list[0]);
+var gap=TW*.85/sc;cars=order.map(function(b,i){return{b:b,s:S0-TW*.8/sc-i*gap,lane:i%2?.5:-.5,tl:i%2?.5:-.5,v:0,base:(1+(Math.random()-.5)*.06)*(b.ghost?.97:1),ph:Math.random()*6.28,ph2:Math.random()*6.28,lap:0,done:false,pos:i+1}})}
+function lapsDone(c){return(c.s-S0)/LEN}
+function board(){var o=$('rboard');var sorted=cars.slice().sort(function(a,b){if(a.done&&b.done)return a.fin-b.fin;if(a.done)return-1;if(b.done)return 1;return b.s-a.s});
+sorted.forEach(function(c,i){c.pos=i+1;if(!c.li){var l=document.createElement('li');l.innerHTML='<b></b>'+eh4Helmet(c.b.c1,c.b.c2,'','rb'+cars.indexOf(c))+'<span></span>';l.querySelector('span').textContent=c.b.name;if(c.b.ghost)l.className='ghost';l.onclick=function(){pick(c)};c.li=l}c.li.querySelector('b').textContent='P'+(i+1);c.li.classList.toggle('sel',c===sel);o.appendChild(c.li)});return sorted}
+function pick(c){sel=c;var r=$('rinfo');if(!c){r.hidden=true;return}r.innerHTML=eh4Helmet(c.b.c1,c.b.c2,c.b.ghost?'':c.b.name,'ri')+'<div><b></b><p></p><p class="lv" style="opacity:.6;font-size:.78rem"></p></div>';r.querySelector('b').textContent=c.b.name+(c.b.eh4?' · #4':'');r.querySelector('p').textContent=c.b.message?'“'+c.b.message+'”':'No message yet.';r.querySelector('.lv').textContent='P'+c.pos+(c.b.level?' · '+c.b.level:'');r.hidden=false;board()}
+function carAt(mx,my){var best=null,bd=1e9;cars.forEach(function(c){var p=at(c.s),q=tx([p.x,p.y]),nx=-Math.sin(p.t),ny=Math.cos(p.t),x=q[0]+nx*c.lane*TW*.6,y=q[1]+ny*c.lane*TW*.6,d=Math.hypot(mx-x,my-y);if(d<bd){bd=d;best=c}});return bd<Math.max(16,TW*.8)?best:null}
+C.addEventListener('click',function(e){var r=C.getBoundingClientRect();pick(carAt(e.clientX-r.left,e.clientY-r.top))});
+C.addEventListener('mousemove',function(e){var r=C.getBoundingClientRect();hover=carAt(e.clientX-r.left,e.clientY-r.top);C.style.cursor=hover?'pointer':'default'});
+C.addEventListener('mouseleave',function(){hover=null});
+function drawCar(c,x,y,a,big){var L=TW*.95*(big?1.1:1),Wd=TW*.48*(big?1.1:1);X.save();X.translate(x,y);X.rotate(a);
+X.fillStyle='#0008';X.fillRect(-L/2+1.5,-Wd/2+1.5,L,Wd);
+X.fillStyle='#111';var wl=L*.22,ww=Wd*.28;[[-L*.34,-Wd/2-ww*.35],[-L*.34,Wd/2-ww*.65],[L*.26,-Wd/2-ww*.35],[L*.26,Wd/2-ww*.65]].forEach(function(w){X.fillRect(w[0]-wl/2,w[1],wl,ww)});
+X.fillStyle=c.b.c1;X.beginPath();X.moveTo(-L/2,-Wd*.42);X.lineTo(L*.3,-Wd*.34);X.lineTo(L/2,-Wd*.12);X.lineTo(L/2,Wd*.12);X.lineTo(L*.3,Wd*.34);X.lineTo(-L/2,Wd*.42);X.closePath();X.fill();
+X.fillStyle=c.b.c2;X.fillRect(-L/2,-Wd*.1,L*.98,Wd*.2);X.fillRect(-L/2-1,-Wd*.5,L*.12,Wd);
+X.beginPath();X.arc(-L*.05,0,Wd*.24,0,6.283);X.fillStyle=c.b.c1;X.fill();X.lineWidth=1.4;X.strokeStyle=c.b.c2;X.stroke();X.fillStyle='#111';X.fillRect(Wd*.02-L*.05,-Wd*.12,Wd*.16,Wd*.24);
+if(c===sel||c===hover||c.b.eh4){X.strokeStyle=c.b.eh4?'#ff6b90':'#fff';X.lineWidth=2;X.strokeRect(-L/2-3,-Wd/2-3,L+6,Wd+6)}X.restore()}
+function frame(now){if(!open)return;raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+if(state==='lights'){var k=Math.floor((now-lightT)/800);[].forEach.call($('rlights').children,function(e,i){e.classList.toggle('on',i<k)});if(k>=6+Math.random()*.02){state='race';startedAt=now;$('rlights').classList.add('out');[].forEach.call($('rlights').children,function(e){e.classList.remove('on')})}}
+if(state==='race'||state==='cool'){var lapT=22,vmax=LEN/lapT;cars.forEach(function(c){var p=at(c.s),corner=Math.min(1,p.c/0.55),noise=1+.035*Math.sin(now/1700+c.ph)+.02*Math.sin(now/530+c.ph2);var target=vmax*c.base*noise*(1-.32*corner)*(c.done?.45:1);c.v+=(target-c.v)*Math.min(1,dt*1.6);c.s+=c.v*dt;
+if(Math.random()<dt*.25)c.tl=(Math.random()*2-1)*.75;c.lane+=(c.tl-c.lane)*Math.min(1,dt*.9);
+if(!c.done&&lapsDone(c)>=LAPS){c.done=true;c.fin=finish.length;finish.push(c);if(finish.length===1){state='cool';$('rstat').textContent='Chequered flag!'}}});
+if(state==='cool'&&(finish.length===cars.length||now-startedAt>(LAPS*22+14)*1000)){state='done';results()}}
+X.setTransform(dpr,0,0,dpr,0,0);X.drawImage(track,0,0,W,H);
+var draws=cars.map(function(c){var p=at(c.s),q=tx([p.x,p.y]),nx=-Math.sin(p.t),ny=Math.cos(p.t);return{c:c,x:q[0]+nx*c.lane*TW*.6,y:q[1]+ny*c.lane*TW*.6,a:p.t}});
+draws.forEach(function(d){drawCar(d.c,d.x,d.y,d.a,d.c===sel)});
+var fsz=Math.max(10,Math.min(12,TW*.36)),boxes=[];X.font='700 '+fsz+'px Archivo,Arial,sans-serif';X.textAlign='center';
+draws.slice().sort(function(a,b){return(b.c===sel||b.c===hover||b.c.b.eh4?1:0)-(a.c===sel||a.c===hover||a.c.b.eh4?1:0)}).forEach(function(d){var force=d.c===sel||d.c===hover||d.c.b.eh4;if(!force&&!(names||state==='grid'))return;if(!force&&d.c.b.ghost)return;
+var t=d.c.b.name,w=X.measureText(t).width+8,h=fsz+6,x=d.x-w/2,y=d.y-TW*.7-h;if(!force&&boxes.some(function(r){return x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]}))return;boxes.push([x,y,w,h]);
+X.fillStyle=d.c.b.eh4?'#ff6b90':(d.c===sel?'#fff':'#000c');X.fillRect(x,y,w,h);X.fillStyle=d.c.b.eh4||d.c===sel?'#0b0b0b':'#fff';X.fillText(t,d.x,y+h-4)});
+if(!frame.n||now-frame.n>300){frame.n=now;board();if(state==='race'){var lead=cars.reduce(function(a,b){return b.s>a.s?b:a});$('rstat').textContent='Lap '+Math.min(LAPS,Math.floor(lapsDone(lead))+1)+' / '+LAPS}if(sel&&!$('rinfo').hidden)$('rinfo').querySelector('.lv').textContent='P'+sel.pos+(sel.b.level?' · '+sel.b.level:'')}}
+function results(){var top=finish.slice(0,3),r=$('rres');r.innerHTML='<div><span class="tag">Chequered flag</span><h3>Race result</h3><div class="podium"></div><p class="rmsg"></p><p class="pbtns" style="justify-content:center"><button class="btn" id="rgo">Race again</button><a class="q" href="#sponsor" id="rback">Get your helmet in the race</a></p></div>';
+var pd=r.querySelector('.podium');[1,0,2].forEach(function(i){var c=top[i],d=document.createElement('div');if(c){d.className='p'+(i+1);d.innerHTML=eh4Helmet(c.b.c1,c.b.c2,c.b.ghost?'':c.b.name,'pod'+i)+'<span></span><i>'+(i+1)+'</i>';d.querySelector('span').textContent=c.b.name}pd.appendChild(d)});
+var e=finish.indexOf(cars.find(function(c){return c.b.eh4}));r.querySelector('.rmsg').textContent=e===0?'Elijah takes the win! Thanks to every backer on the grid.':'Elijah finished P'+(e+1)+'. Every backer helps him go faster in 2027.';
+r.hidden=false;$('rgo').onclick=start;$('rback').onclick=function(){closeRace()};$('rgo').focus()}
+function start(){mkCars();finish=[];sel=null;$('rinfo').hidden=true;$('rres').hidden=true;$('rboard').textContent='';state='grid';$('rstat').textContent='On the grid';$('rlights').classList.remove('out');board();setTimeout(function(){if(!open)return;state='lights';lightT=performance.now();$('rstat').textContent='Lights…'},1800)}
+var rFocus=null;
+function openRace(){rFocus=document.activeElement;$('race').hidden=false;document.body.classList.add('racing');open=true;resize();start();last=0;raf=requestAnimationFrame(frame);$('rx').focus()}
+function closeRace(){open=false;cancelAnimationFrame(raf);$('race').hidden=true;document.body.classList.remove('racing');if(rFocus&&rFocus.focus)rFocus.focus()}
+$('raceopen').onclick=openRace;$('rx').onclick=closeRace;$('ragain').onclick=start;
+$('rnames').onclick=function(){names=!names;this.setAttribute('aria-pressed',names)};
+addEventListener('resize',function(){if(open)resize()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(open)closeRace();else if(!$('prof').hidden)closeProf()}});
+document.addEventListener('visibilitychange',function(){last=0});
+})();
+
 var PHOTOS=[]; // e.g. {src:'data:image/jpeg;base64,...',alt:'On track'}
 PHOTOS.forEach(function(p){var i=new Image();i.src=p.src;i.alt=p.alt;i.style.width='100%';$('shots').appendChild(i)});
 $('gallery').hidden=!PHOTOS.length;
