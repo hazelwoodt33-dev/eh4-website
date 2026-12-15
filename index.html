@@ -425,6 +425,20 @@ html{scroll-padding-top:80px}
 .hero::after{content:"";position:absolute;right:max(1.2rem,calc(50% - 560px));top:55%;width:min(30vw,380px);aspect-ratio:1184/1255;transform:translateY(-46%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22230%20697%201184%201255%22%20%3E%3Crect%20x%3D%22230%22%20y%3D%22697%22%20width%3D%221184%22%20height%3D%221255%22%20rx%3D%22140%22%20fill%3D%22%230b0b0b%22/%3E%3Cpath%20fill%3D%22%23ff6b90%22%20d%3D%22M270%201305V870C270%20797%20330%20737%20405%20737H470V1165C470%201242%20408%201305%20330%201305ZM1174%20737C1284%20737%201374%20840%201374%20940V1710C1374%201820%201284%201911%201174%201911ZM503%201458V1400C503%201322%20570%201258%20650%201258H1141V1320C1141%201397%201077%201458%201000%201458Z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M503%20737H1141C1141%20847%201052%20937%20942%20937H700C591%20937%20503%20847%20503%20737ZM270%201344H330C408%201344%20470%201408%20470%201485V1911H455C353%201911%20270%201828%20270%201730ZM503%201911C503%201801%20590%201712%20700%201712H942C1052%201712%201141%201801%201141%201911Z%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.1;pointer-events:none}
 .hero>*{position:relative;z-index:1}
 @media(max-width:700px){.hero::after{width:80vw;right:-25%;opacity:.07}}
+/* photos */
+.hero::after{display:none!important}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:52%;background:url("img/hero-trophy.jpg") 50% 34%/cover no-repeat;opacity:.7;filter:brightness(.72) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none;z-index:0}
+@media(max-width:700px){.hero::before{width:100%;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}}
+.awrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.4rem;align-items:stretch}
+.aph{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:320px}
+.aph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.acards{display:grid;gap:1rem;align-content:center}
+.acards p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.3rem 1.4rem;color:#d6d6dc;margin:0}
+.wend{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:2rem;align-items:center}
+.wph{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.wph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+@media(max-width:760px){.awrap,.wend{grid-template-columns:1fr}.aph{aspect-ratio:4/5;min-height:0}.wph{max-width:420px}}
+.pic i.on{opacity:1}
 </style>
 </head>
 <body>
@@ -445,11 +459,11 @@ html{scroll-padding-top:80px}
 
 <section id="about">
 <svg class="logo corner" viewBox="230 697 1184 1255" role="img" aria-label="Team EH4 logo"><rect x="230" y="697" width="1184" height="1255" rx="140" fill="#0b0b0b"/><path fill="#ff6b90" d="M270 1305V870C270 797 330 737 405 737H470V1165C470 1242 408 1305 330 1305ZM1174 737C1284 737 1374 840 1374 940V1710C1374 1820 1284 1911 1174 1911ZM503 1458V1400C503 1322 570 1258 650 1258H1141V1320C1141 1397 1077 1458 1000 1458Z"/><path fill="#fff" d="M503 737H1141C1141 847 1052 937 942 937H700C591 937 503 847 503 737ZM270 1344H330C408 1344 470 1408 470 1485V1911H455C353 1911 270 1828 270 1730ZM503 1911C503 1801 590 1712 700 1712H942C1052 1712 1141 1801 1141 1911Z"/></svg><span class="tag">The driver</span><h2>Meet Elijah</h2>
-<div class="grid">
+<div class="awrap"><figure class="aph"><img src="img/elijah-trophy-mk.jpg" alt="Elijah Hazelwood holding the Ginetta Junior Scholarship trophy next to the MK Racing Ginetta" width="900" height="1130" loading="lazy"></figure><div class="acards">
 <p>Elijah is a racing driver from Folkestone who worked up through karting, winning the X-Kart Scholarship, the 2024 BMKR Mini Max Championship and the 2025 Junior Rotax Primo Championship.</p>
 <p>In October 2026 he beat 23 other drivers to the Ginetta Junior Scholarship. In 2027 he steps into cars with MK Racing, and he’s aiming to work hard, keep improving and fight for wins.</p>
 <p>Away from the timing screens, Elijah wants to use his racing to support and raise awareness of youth wellbeing and social impact projects.</p>
-</div>
+</div></div>
 </section>
 <section id="why">
 <div class="whyin">
@@ -465,8 +479,8 @@ html{scroll-padding-top:80px}
 <div><b>2</b><h3>It goes on racing</h3><p>Your support goes towards Elijah’s season costs, not on anything else.</p></div>
 <div><b>3</b><h3>You’re part of the team</h3><p>Your name joins the EH4 grid, and you get the rewards for your level.</p></div>
 </div>
-<p class="wquote">“Every pound gets me closer to the next race. Thank you for being part of Team EH4.” <span>Elijah</span></p>
-<p class="wcta"><a class="btn" href="#sponsor">Back EH4 from £10</a> <a class="btn alt" href="#rewards">See the rewards</a></p>
+<div class="wend"><figure class="wph"><img src="img/elijah-celebrates.jpg" alt="Elijah celebrating with clenched fists" width="900" height="1350" loading="lazy"></figure><div><p class="wquote">“Every pound gets me closer to the next race. Thank you for being part of Team EH4.” <span>Elijah</span></p>
+<p class="wcta"><a class="btn" href="#sponsor">Back EH4 from £10</a> <a class="btn alt" href="#rewards">See the rewards</a></p></div></div>
 </div>
 </section>
 <section class="dark" id="countdown" data-bg="race">
@@ -587,7 +601,8 @@ PHOTOS.forEach(function(p){var i=new Image();i.src=p.src;i.alt=p.alt;i.style.wid
 $('gallery').hidden=!PHOTOS.length;
 
 })();
-var BG={}; // permanent photos: hero, race, sponsor, tier0 (top level) to tier5 (£10)
+var BG={}; // permanent photos for each reward level
+['tier0','tier750','tier1','tier2','tier3','tier4','tier25','tier5'].forEach(function(k){BG[k]='img/elijah-mk-car.jpg'});
 var level=7,PK={1000:'tier0',750:'tier750',500:'tier1',250:'tier2',100:'tier3',50:'tier4',25:'tier25',10:'tier5'},TA=[1000,750,500,250,100,50,25,10];
 function get(k){return BG[k]}
 var flip=0;function pic(i){level=i;var p=document.getElementById('pic');if(!p)return;var v=get(PK[TA[i]]),L=p.querySelectorAll('i');flip=1-flip;L[flip].style.backgroundImage=v?'url('+v+')':'none';L[flip].classList.add('on');L[1-flip].classList.remove('on');document.getElementById('pict').style.opacity=v?0:1;document.getElementById('ptag').textContent='Level '+(8-i)+' of 8';document.getElementById('pamt').textContent='£'+TA[i].toLocaleString('en-GB');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
