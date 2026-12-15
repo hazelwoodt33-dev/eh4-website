@@ -337,6 +337,18 @@ section>p,section .lead p,.rsub{color:var(--mut)}
 /* footer */
 footer{background:#070708!important;border-top:1px solid #ffffff14;padding-top:3.5rem!important;padding-bottom:3rem!important}
 footer .big{color:#fff!important}
+/* fit fixes for real Gear Wide widths */
+.hname{font-size:clamp(1.9rem,5.2vw,4.2rem)!important;max-width:62%}
+@media(max-width:700px){.hname{max-width:none}}
+.hero .lead{max-width:58%}
+@media(max-width:700px){.hero .lead{max-width:none}}
+.hero dl div{background:#131316!important}
+.cd{max-width:720px}
+.cd div{padding:1rem .5rem;overflow:hidden}
+.cd b{font-size:clamp(1rem,4.4vw,2.1rem)!important;letter-spacing:-.02em}
+.tiers .big{font-size:clamp(1.9rem,6vw,2.7rem)!important}
+#out{font-size:clamp(2rem,8vw,2.8rem)!important}
+.mout{font-size:clamp(2.2rem,9vw,3rem)!important}
 </style>
 </head>
 <body>
