@@ -427,8 +427,8 @@ html{scroll-padding-top:80px}
 @media(max-width:700px){.hero::after{width:80vw;right:-25%;opacity:.07}}
 /* photos */
 .hero::after{display:none!important}
-.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:52%;background:url("img/hero-trophy.jpg") 50% 34%/cover no-repeat;opacity:.7;filter:brightness(.72) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none;z-index:0}
-@media(max-width:700px){.hero::before{width:100%;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:52%;background:url("img/hero-car.jpg") 62% 60%/cover no-repeat;opacity:.85;filter:brightness(.85);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none;z-index:0}
+@media(max-width:700px){.hero::before{width:100%;opacity:.35;background-position:75% 60%;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}}
 .awrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.4rem;align-items:stretch}
 .aph{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:320px}
 .aph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
@@ -602,7 +602,7 @@ $('gallery').hidden=!PHOTOS.length;
 
 })();
 var BG={}; // permanent photos for each reward level
-['tier0','tier750','tier1','tier2','tier3','tier4','tier25','tier5'].forEach(function(k){BG[k]='img/elijah-mk-car.jpg'});
+['tier0','tier750','tier1','tier2','tier3','tier4','tier25','tier5'].forEach(function(k){BG[k]='img/trophy-crop.jpg'});
 var level=7,PK={1000:'tier0',750:'tier750',500:'tier1',250:'tier2',100:'tier3',50:'tier4',25:'tier25',10:'tier5'},TA=[1000,750,500,250,100,50,25,10];
 function get(k){return BG[k]}
 var flip=0;function pic(i){level=i;var p=document.getElementById('pic');if(!p)return;var v=get(PK[TA[i]]),L=p.querySelectorAll('i');flip=1-flip;L[flip].style.backgroundImage=v?'url('+v+')':'none';L[flip].classList.add('on');L[1-flip].classList.remove('on');document.getElementById('pict').style.opacity=v?0:1;document.getElementById('ptag').textContent='Level '+(8-i)+' of 8';document.getElementById('pamt').textContent='£'+TA[i].toLocaleString('en-GB');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
