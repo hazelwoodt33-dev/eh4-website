@@ -539,6 +539,9 @@ select.pin{appearance:auto}
 .gagree{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;margin-top:.6rem;cursor:pointer}.gagree input{margin-top:.2rem;width:1.1rem;height:1.1rem;accent-color:#ff6b90;flex:none}
 .freebar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--line,#ffffff1c);border-radius:12px;background:#131316}
 .freebar p{margin:0;flex:1;min-width:220px}
+
+/* hidden 'Choose this level' buttons on cards that aren't in front can't be clicked */
+.tiers article:not(.on) .pick{pointer-events:none;visibility:hidden}
 </style>
 </head>
 <body>
