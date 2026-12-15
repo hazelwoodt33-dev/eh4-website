@@ -111,7 +111,7 @@ export default {
         'custom_fields[1][dropdown][options][0][value]': 'yes',
         'custom_fields[1][dropdown][options][1][label]': 'No, keep me anonymous',
         'custom_fields[1][dropdown][options][1][value]': 'no',
-        'custom_text[submit][message]': "Thank you for backing Elijah's 2027 season! Next you can design your helmet for the EH4 grid.",
+        'custom_text[submit][message]': "Thank you for backing Elijah's 2027 season! By paying you agree to our [supporter terms](https://teameh4.com/terms.html). Next you can design your helmet for the EH4 grid.",
         'return_url': SITE + '/?session_id={CHECKOUT_SESSION_ID}#sponsor',
         'metadata[level]': level,
         'metadata[amount_gbp]': String(amount),
