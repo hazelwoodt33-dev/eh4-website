@@ -18,7 +18,7 @@ button.alt{background:none;color:#fff;border-color:#ffffff44}button.bad{backgrou
 </style></head><body>
 <div class="box"><h1>Team <span>EH4</span> grid approvals</h1>
 <div id="login"><p>Enter the admin password you set in Cloudflare (ADMIN_KEY).</p><p><input id="key" type="password" autocomplete="current-password" placeholder="Admin password"> <button id="go">Open</button></p><p class="msg" id="lmsg"></p></div>
-<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="out">Log out</button></div>
+<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button data-t="enq">£1,000+ enquiries (<span id="n-enq">0</span>)</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="out">Log out</button></div>
 <p class="msg" id="msg"></p><div id="list"></div></div></div>
 <script>
 // EH4 helmet: one design, two colours, name on the side
@@ -42,15 +42,15 @@ return '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
 (nm?'<text x="52" y="82.6" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="'+fs+'" letter-spacing=".4" fill="'+txt+'">'+nm+'</text>':'')+
 '</svg>'}
 
-var API='https://eh4-pay.teameh4.workers.dev',KEY='',tab='pending',all=[];
+var API='https://eh4-pay.teameh4.workers.dev',KEY='',tab='pending',all=[],enq=[];
 function $(i){return document.getElementById(i)}
 try{KEY=sessionStorage.getItem('eh4k')||''}catch(e){}
 function call(path,opt){opt=opt||{};opt.headers=Object.assign({'X-Admin-Key':KEY},opt.headers||{});return fetch(API+path,opt).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Error');return d})})}
-function load(){$('msg').textContent='Loading…';return call('/admin/profiles').then(function(d){all=d.profiles||[];$('login').hidden=true;$('main').hidden=false;$('msg').textContent='';render()}).catch(function(e){$('msg').textContent='';$('login').hidden=false;$('main').hidden=true;$('lmsg').textContent=e.message;try{sessionStorage.removeItem('eh4k')}catch(x){}})}
+function load(){$('msg').textContent='Loading…';return Promise.all([call('/admin/profiles'),call('/admin/enquiries').catch(function(){return{enquiries:[]}})]).then(function(r){var d=r[0];enq=r[1].enquiries||[];all=d.profiles||[];$('login').hidden=true;$('main').hidden=false;$('msg').textContent='';render()}).catch(function(e){$('msg').textContent='';$('login').hidden=false;$('main').hidden=true;$('lmsg').textContent=e.message;try{sessionStorage.removeItem('eh4k')}catch(x){}})}
 function grp(p){return p.status==='approved'?'approved':(p.status==='pending'?'pending':'rejected')}
-function render(){['pending','approved','rejected'].forEach(function(g){$('n-'+g).textContent=all.filter(function(p){return grp(p)===g}).length});
+function render(){['pending','approved','rejected'].forEach(function(g){$('n-'+g).textContent=all.filter(function(p){return grp(p)===g}).length});$('n-enq').textContent=enq.filter(function(e){return e.status!=='done'}).length;
 [].forEach.call(document.querySelectorAll('.tabs [data-t]'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
-var L=$('list');L.textContent='';var items=all.filter(function(p){return grp(p)===tab});
+var L=$('list');L.textContent='';if(tab==='enq'){renderEnq(L);return}var items=all.filter(function(p){return grp(p)===tab});
 if(!items.length){var e=document.createElement('p');e.className='empty';e.textContent=tab==='pending'?'Nothing waiting. New helmets appear here after people pay and design them.':'None yet.';L.appendChild(e);return}
 items.forEach(function(p,i){var c=document.createElement('div');c.className='card';c.innerHTML=eh4Helmet(p.c1,p.c2,p.name,'a'+i)+'<div><b></b><q></q><div class="meta"></div></div><div class="acts"></div>';
 c.querySelector('b').textContent=p.name;var q=c.querySelector('q');if(p.message)q.textContent=p.message;else q.remove();
@@ -58,6 +58,14 @@ c.querySelector('.meta').textContent=(p.level||'')+' · £'+p.amount+' · '+new 
 var a=c.querySelector('.acts');function btn(t,cls,act){var b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=function(){b.disabled=true;call('/admin/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:p.key,action:act})}).then(function(){return load()}).catch(function(e){$('msg').textContent=e.message;b.disabled=false})};a.appendChild(b)}
 if(tab==='pending'){btn('Approve','', 'approve');btn('Reject','bad','reject')}else if(tab==='approved'){btn('Remove from grid','bad','remove')}else{btn('Approve','alt','approve')}
 L.appendChild(c)})}
+function renderEnq(L){if(!enq.length){var e=document.createElement('p');e.className='empty';e.textContent='No enquiries yet.';L.appendChild(e);return}
+enq.forEach(function(q){var c=document.createElement('div');c.className='card enq';c.style.gridTemplateColumns='1fr auto';if(q.status==='done')c.style.opacity='.55';
+var d=document.createElement('div'),h=document.createElement('b');h.textContent=q.name+(q.org?' · '+q.org:'');d.appendChild(h);
+var m=document.createElement('div');m.className='meta';m.textContent=new Date(q.ts).toLocaleString('en-GB')+' · '+(q.budget||'');d.appendChild(m);
+var ct=document.createElement('p');var a=document.createElement('a');a.href='mailto:'+q.email;a.textContent=q.email;a.style.color='#ff6b90';ct.appendChild(a);if(q.phone){ct.appendChild(document.createTextNode(' · '+q.phone))}d.appendChild(ct);
+if(q.message){var mm=document.createElement('q');mm.textContent=q.message;d.appendChild(mm)}
+var acts=document.createElement('div');acts.className='acts';var b=document.createElement('button');b.className='alt';b.textContent=q.status==='done'?'Mark as new':'Mark as replied';b.onclick=function(){b.disabled=true;call('/admin/enquiry-done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:q.key,done:q.status!=='done'})}).then(load).catch(function(e){$('msg').textContent=e.message;b.disabled=false})};acts.appendChild(b);
+c.append(d,acts);L.appendChild(c)})}
 $('go').onclick=function(){KEY=$('key').value.trim();try{sessionStorage.setItem('eh4k',KEY)}catch(e){}$('lmsg').textContent='';load()};
 $('key').onkeydown=function(e){if(e.key==='Enter')$('go').onclick()};
 [].forEach.call(document.querySelectorAll('.tabs [data-t]'),function(b){b.onclick=function(){tab=b.dataset.t;render()}});

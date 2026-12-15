@@ -173,6 +173,20 @@ export default {
       return json({ ok: true, status: 'pending' }, 200, origin);
     }
 
+    // ---- £1,000+ enquiries: POST /enquiry
+    if (path === '/enquiry' && request.method === 'POST') {
+      if (origin && !ALLOWED.includes(origin)) return json({ error: 'Not allowed' }, 403, origin);
+      let b = {};
+      try { b = await request.json(); } catch (e) {}
+      if (b.website) return json({ ok: true }, 200, origin); // bot trap
+      const e = { name: clean(b.name, 60), org: clean(b.org, 80), email: clean(b.email, 120), phone: clean(b.phone, 30),
+        budget: clean(b.budget, 40), message: clean(b.message, 1000), ts: Date.now(), status: 'new' };
+      if (e.name.length < 2) return json({ error: 'Please add your name.' }, 400, origin);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return json({ error: 'Please add a valid email address.' }, 400, origin);
+      await env.PROFILES.put('e:' + e.ts + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(e));
+      return json({ ok: true }, 200, origin);
+    }
+
     // ---- Admin (admin.html): list and approve/reject
     if (path.startsWith('/admin/')) {
       if (!isAdmin(request, env)) return json({ error: 'Wrong admin password' }, 401, origin);
@@ -189,6 +203,28 @@ export default {
         } while (cursor);
         out.sort((a, b) => b.ts - a.ts);
         return json({ profiles: out }, 200, origin);
+      }
+      if (path === '/admin/enquiries' && request.method === 'GET') {
+        const out = [];
+        let cursor;
+        do {
+          const l = await env.PROFILES.list({ prefix: 'e:', cursor });
+          for (const k of l.keys) { const v = await env.PROFILES.get(k.name, 'json'); if (v) out.push({ ...v, key: k.name }); }
+          cursor = l.list_complete ? null : l.cursor;
+        } while (cursor);
+        out.sort((a, b) => b.ts - a.ts);
+        return json({ enquiries: out }, 200, origin);
+      }
+      if (path === '/admin/enquiry-done' && request.method === 'POST') {
+        let b = {};
+        try { b = await request.json(); } catch (e) {}
+        const key = String(b.key || '');
+        if (!key.startsWith('e:')) return json({ error: 'Bad request' }, 400, origin);
+        const v = await env.PROFILES.get(key, 'json');
+        if (!v) return json({ error: 'Not found' }, 404, origin);
+        v.status = b.done ? 'done' : 'new';
+        await env.PROFILES.put(key, JSON.stringify(v));
+        return json({ ok: true }, 200, origin);
       }
       if (path === '/admin/decide' && request.method === 'POST') {
         let b = {};
