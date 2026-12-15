@@ -358,6 +358,35 @@ footer .big{color:#fff!important}
 .tiers article p:not(.big){font-size:clamp(1.05rem,2.2vw,1.3rem)!important;line-height:1.5}
 .tiers .pick{font-size:1.05rem!important;padding:.75rem 1.3rem!important}
 .ctl button{min-height:48px;padding:.6rem 1.2rem}
+html,body{overflow-x:clip}
+/* journey timeline */
+.tlsub{max-width:40rem;margin-bottom:2rem}
+.tlrail{overflow-x:auto;scrollbar-width:none;padding:6px 0 .6rem;max-width:100%}
+.tltrack{position:relative;display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));min-width:max-content;width:100%}
+#story>p.tlsub{background:none;border:0;padding:0;color:var(--mut)}
+.tlrail::-webkit-scrollbar{display:none}
+.tltrack::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:#ffffff1f;border-radius:3px}
+.tlfill{position:absolute;left:12px;top:11px;height:3px;background:#ff6b90;border-radius:3px;max-width:calc(100% - 24px);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tln{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0 .8rem 0 0;font:inherit;min-height:44px}
+.tln i{width:24px;height:24px;border-radius:50%;background:#0e0e10;border:3px solid #ffffff44;transition:all .3s}
+.tln.done i{border-color:#ff6b90;background:#ff6b90}
+.tln.on i{border-color:#ff6b90;background:#0e0e10;box-shadow:0 0 0 6px #ff6b9033}
+.tln b{font:700 .78rem "gear-wide",Arial,sans-serif;color:#ff6b90;margin-top:.5rem}
+.tln span{font-size:.88rem;color:#9d9da6;line-height:1.3;transition:color .3s}
+.tln.on span,.tln:hover span{color:#fff}
+.tln:focus-visible{outline:2px solid #ff6b90;outline-offset:4px;border-radius:6px}
+.tlcard{margin-top:1.6rem;background:var(--card);border:1px solid var(--line);border-left:4px solid #ff6b90;border-radius:12px;padding:1.8rem 1.8rem 1.3rem;max-width:860px}
+.tlbody{min-height:180px}
+.tlbody.in{animation:tlin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tlin{from{opacity:0;transform:translateY(10px)}}
+.tlbadge{display:inline-block;font:700 .68rem "gear-wide",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0b0b0b;background:#ff6b90;padding:.3rem .7rem;border-radius:99px}
+.tlyear{font:900 clamp(1.8rem,5vw,3rem)/1 "gear-wide-ultra","gear-wide",Arial,sans-serif;color:#ff6b90;margin:.9rem 0 .4rem}
+.tlbody h3{font-size:clamp(1.1rem,2.6vw,1.6rem)!important;margin-bottom:.6rem}
+.tltext{font-size:1.08rem;color:#d6d6dc;max-width:46rem}
+.tlnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line)}
+.tlnav span{font-size:.85rem;color:#9d9da6}
+.tlnav .q:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){.tlbody.in{animation:none}.tlfill{transition:none}}
 </style>
 </head>
 <body>
@@ -372,7 +401,6 @@ footer .big{color:#fff!important}
 <p><a class="btn" href="#sponsor">Join EH4</a> <a class="btn alt" href="#races">See the calendar</a></p>
 
 </div></div>
-<dl><div><dt>2024</dt><dd>BMKR Mini Max champion</dd></div><div><dt>2025</dt><dd>X-Kart Scholarship winner</dd></div><div><dt>2025</dt><dd>Junior Rotax Primo champion</dd></div><div><dt>2027</dt><dd>Ginetta Scholarship winner</dd></div></dl>
 </section>
 <div class="kerb"></div>
 
@@ -410,7 +438,12 @@ footer .big{color:#fff!important}
 
 <section id="story">
 <span class="tag">The journey</span><h2>From karts to Ginettas</h2>
-<p style="max-width:40rem;">In October 2026, after three days of driving, fitness and media assessment at Blyton Park, Elijah won a fully funded season in the Ginetta Junior Championship. He previously won the X-Kart Scholarship too.</p>
+<p class="tlsub">Click through Elijah’s road from his first laps to the Ginetta Junior grid.</p>
+<div class="tl" id="tl">
+<div class="tlrail" id="tlscroll"><div class="tltrack" role="tablist" aria-label="Elijah’s achievements" id="tlrail"><i class="tlfill" id="tlfill"></i></div></div>
+<div class="tlcard" id="tlcard" aria-live="polite"><div class="tlbody" id="tlbody"></div>
+<div class="tlnav"><button class="q" id="tlprev" aria-label="Previous milestone">← Previous</button><span id="tlpos"></span><button class="q" id="tlnext" aria-label="Next milestone">Next →</button></div></div>
+</div>
 </section>
 
 <section class="soft">
@@ -557,5 +590,31 @@ box.onclick=next;box.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.pr
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})});
 l.forEach(function(x,i){x.classList.add('wait');x.style.transitionDelay=(i%4)*.1+'s';o.observe(x)})})()</script>
 
+<script>
+(function(){
+var M=[
+['The start','First laps','Elijah’s racing began at Buckmore Park in Chatham, Kent, where he moved from rental karts into Club100 racing.','Buckmore Park'],
+['2023','Pro Series runner-up','Vice-champion in the Buckmore Park Pro Series, and voted drivers’ driver of the year by his rivals.','Buckmore Park'],
+['2024','BMKR Mini Max champion','Won the BMKR Mini Max Championship in his rookie season in the class.','Champion'],
+['2025','X-Kart Scholarship winner','Won the X-Kart Scholarship, backing his next step up the karting ladder.','Scholarship'],
+['2025','Junior Rotax Primo champion','Took the Junior Rotax Primo title in The Kart Championship, while also racing in Super One.','Champion'],
+['Oct 2026','Ginetta Junior Scholarship','After three days of driving, fitness and media assessment at Blyton Park, Elijah beat 23 other drivers to win a fully funded season in the Ginetta Junior Championship.','Scholarship'],
+['2027','Car racing debut','Elijah steps up from karts to cars, racing a Ginetta G40 Junior with MK Racing in the 2027 Ginetta Junior Championship.','Next up']];
+var rail=document.getElementById('tlrail'),body=document.getElementById('tlbody'),fill=document.getElementById('tlfill'),n=0;
+M.forEach(function(m,i){var b=document.createElement('button');b.className='tln';b.setAttribute('role','tab');b.innerHTML='<i></i><b></b><span></span>';b.querySelector('b').textContent=m[0];b.querySelector('span').textContent=m[1];b.onclick=function(){go(i)};rail.appendChild(b)});
+function go(i){n=Math.max(0,Math.min(M.length-1,i));var m=M[n];
+[].forEach.call(rail.querySelectorAll('.tln'),function(b,j){b.classList.toggle('on',j===n);b.classList.toggle('done',j<n);b.setAttribute('aria-selected',j===n)});
+fill.style.width=(n/(M.length-1))*100+'%';
+body.classList.remove('in');void body.offsetWidth;
+body.innerHTML='<span class="tlbadge"></span><p class="tlyear"></p><h3></h3><p class="tltext"></p>';
+body.querySelector('.tlbadge').textContent=m[3];body.querySelector('.tlyear').textContent=m[0];body.querySelector('h3').textContent=m[1];body.querySelector('.tltext').textContent=m[2];
+body.classList.add('in');
+document.getElementById('tlpos').textContent=(n+1)+' of '+M.length;
+document.getElementById('tlprev').disabled=n===0;document.getElementById('tlnext').disabled=n===M.length-1;
+var on=rail.querySelectorAll('.tln')[n],sc=document.getElementById('tlscroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}
+document.getElementById('tlprev').onclick=function(){go(n-1)};document.getElementById('tlnext').onclick=function(){go(n+1)};
+document.getElementById('tl').addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)});
+go(0)})();
+</script>
 </body>
 </html>
