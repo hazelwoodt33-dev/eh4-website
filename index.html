@@ -589,8 +589,8 @@ tick();setInterval(tick,1000)})();
 // Family: paste your payment link here, and add each backer (with their OK) after they pay
 var PAY_LINK='https://buy.stripe.com/fZu7sNbobe4O0pY1xD9k400';
 // In-page card form: fill both in to switch it on (until then the button opens PAY_LINK)
-var STRIPE_PK='';   // publishable key, pk_live_...
-var PAY_API='';     // Cloudflare helper URL, e.g. https://eh4-pay.yourname.workers.dev
+var STRIPE_PK='pk_live_51UmzYtRrZhiX8b1Oe7wAIKFsE3pWXAXm3z4TCBJlX2FdIJEdfPGOKbNWOy9ot8Ho0S90VoTryODx3szJPV6BSIHL00EHEs5yAv';   // publishable key, pk_live_...
+var PAY_API='https://eh4-pay.teameh4.workers.dev';     // Cloudflare helper URL, e.g. https://eh4-pay.yourname.workers.dev
 var BACKERS=[]; // e.g. {name:'Sam T',amount:100}
 function $(i){return document.getElementById(i)}
 var tiers=[[1000,'Lead Partner','Your largest name or logo on the car, two race weekend tickets, a signed cap and picture.'],[750,'Podium Finish','Two tickets to a UK race weekend and a bigger name on the car, plus a signed cap and picture.'],[500,'Race Weekend','A ticket to a UK race weekend, plus everything from £250.'],[250,'Team Kit','A team cap, plus everything from £100.'],[100,'On the Grid','A bigger name on the car and a signed picture.'],[50,'Signed Up','A signed picture of Elijah, plus your name on the car.'],[25,'Fan Club','Your name on the car, an EH4 phone wallpaper and a shout-out on Instagram.'],[10,'Pink Flag','Your name on the car.']];
