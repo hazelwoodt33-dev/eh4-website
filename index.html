@@ -514,6 +514,10 @@ body.paying{overflow:hidden}
 .podium .p1 i{height:5rem}.podium .p2 i{height:3.5rem;background:#fff}.podium .p3 i{height:2.5rem;background:#c9c9cf}
 body.racing{overflow:hidden}
 @media(max-width:760px){.racebody{flex-direction:column}.rside{width:auto;border-left:0;border-top:1px solid #ffffff1c;max-height:30vh}.racestat{order:3;margin-left:0;width:100%}}
+
+/* grid card: same border as other cards, no pink/white stripes */
+.gridhead{border:1px solid var(--line,#ffffff1c);border-bottom:0;border-radius:12px 12px 0 0}
+#slots{border:1px solid var(--line,#ffffff1c)!important;border-top:0!important;border-image:none!important;border-radius:0 0 12px 12px}
 </style>
 </head>
 <body>
@@ -943,7 +947,7 @@ document.getElementById('tl').addEventListener('keydown',function(e){if(e.key===
 var today=new Date(),cur=0;M.forEach(function(m,i){if(new Date(m[4])<=today)cur=i});
 if(new Date(M[M.length-1][4])<=today)M[M.length-1][3]='Racing now';
 [].forEach.call(rail.querySelectorAll('.tln'),function(b,j){if(j===cur){var t=document.createElement('em');t.className='tlnow';t.textContent='Latest';b.appendChild(t)}});
-go(cur)})();
+go(0)})();
 </script>
 <script>(function(){var nav=document.querySelector('nav'),b=document.getElementById('burger'),m=document.getElementById('menu');
 function sc(){nav.classList.toggle('scrolled',scrollY>20||!m.hidden)}addEventListener('scroll',sc,{passive:true});sc();
