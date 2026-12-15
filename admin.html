@@ -18,7 +18,7 @@ button.alt{background:none;color:#fff;border-color:#ffffff44}button.bad{backgrou
 </style></head><body>
 <div class="box"><h1>Team <span>EH4</span> grid approvals</h1>
 <div id="login"><p>Enter the admin password you set in Cloudflare (ADMIN_KEY).</p><p><input id="key" type="password" autocomplete="current-password" placeholder="Admin password"> <button id="go">Open</button></p><p class="msg" id="lmsg"></p></div>
-<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button data-t="enq">£1,000+ enquiries (<span id="n-enq">0</span>)</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="out">Log out</button></div>
+<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button data-t="enq">£1,000+ enquiries (<span id="n-enq">0</span>)</button><button data-t="gaw">Giveaway</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="out">Log out</button></div>
 <p class="msg" id="msg"></p><div id="list"></div></div></div>
 <script>
 // EH4 helmet: one design, two colours, name on the side
@@ -50,7 +50,7 @@ function load(){$('msg').textContent='Loading…';return Promise.all([call('/adm
 function grp(p){return p.status==='approved'?'approved':(p.status==='pending'?'pending':'rejected')}
 function render(){['pending','approved','rejected'].forEach(function(g){$('n-'+g).textContent=all.filter(function(p){return grp(p)===g}).length});$('n-enq').textContent=enq.filter(function(e){return e.status!=='done'}).length;
 [].forEach.call(document.querySelectorAll('.tabs [data-t]'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
-var L=$('list');L.textContent='';if(tab==='enq'){renderEnq(L);return}var items=all.filter(function(p){return grp(p)===tab});
+var L=$('list');L.textContent='';if(tab==='enq'){renderEnq(L);return}if(tab==='gaw'){renderGaw(L);return}var items=all.filter(function(p){return grp(p)===tab});
 if(!items.length){var e=document.createElement('p');e.className='empty';e.textContent=tab==='pending'?'Nothing waiting. New helmets appear here after people pay and design them.':'None yet.';L.appendChild(e);return}
 items.forEach(function(p,i){var c=document.createElement('div');c.className='card';c.innerHTML=eh4Helmet(p.c1,p.c2,p.name,'a'+i)+'<div><b></b><q></q><div class="meta"></div></div><div class="acts"></div>';
 c.querySelector('b').textContent=p.name;var q=c.querySelector('q');if(p.message)q.textContent=p.message;else q.remove();
@@ -58,6 +58,19 @@ c.querySelector('.meta').textContent=(p.level||'')+' · £'+p.amount+' · '+new 
 var a=c.querySelector('.acts');function btn(t,cls,act){var b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=function(){b.disabled=true;call('/admin/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:p.key,action:act})}).then(function(){return load()}).catch(function(e){$('msg').textContent=e.message;b.disabled=false})};a.appendChild(b)}
 if(tab==='pending'){btn('Approve','', 'approve');btn('Reject','bad','reject')}else if(tab==='approved'){btn('Remove from grid','bad','remove')}else{btn('Approve','alt','approve')}
 L.appendChild(c)})}
+var GA=null;
+function gawRows(){var m={};(GA.paid||[]).concat(GA.free||[]).forEach(function(r){var k=(r.email||r.name).toLowerCase();if(!m[k])m[k]={name:r.name,email:r.email,paid:0,free:0,amount:0};if(r.route==='paid'){m[k].paid+=r.entries;m[k].amount+=r.amount}else m[k].free=Math.max(m[k].free,r.entries);if(!m[k].name&&r.name)m[k].name=r.name});
+return Object.keys(m).map(function(k){var x=m[k];x.total=Math.min(4,x.paid+x.free);return x}).sort(function(a,b){return b.total-a.total})}
+function renderGaw(L){if(!GA){L.textContent='Loading entries…';call('/admin/giveaway').then(function(d){GA=d;render()}).catch(function(e){L.textContent=e.message});return}
+var rows=gawRows(),tot=rows.reduce(function(a,r){return a+r.total},0);
+var top=document.createElement('div');top.className='acts';top.style.justifyContent='flex-start';top.style.margin='0 0 1rem';
+var info=document.createElement('p');info.style.width='100%';info.style.margin='0 0 .5rem';info.textContent=rows.length+' people · '+tot+' entries in total ('+(GA.paid||[]).length+' paid payments, '+(GA.free||[]).length+' free sign-ups)';top.appendChild(info);
+var dl=document.createElement('button');dl.textContent='Download entries (spreadsheet)';dl.onclick=function(){var csv='Name,Email,Paid entries,Free entries,Total entries (max 4),Amount paid\n'+rows.map(function(r){return[r.name,r.email,r.paid,r.free,r.total,r.amount].map(function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='eh4-giveaway-entries.csv';document.body.appendChild(a);a.click();a.remove()};top.appendChild(dl);
+var dr=document.createElement('button');dr.className='alt';dr.textContent='Draw a winner';var out=document.createElement('p');out.className='msg';out.style.width='100%';out.style.color='#fff';
+dr.onclick=function(){if(!tot){out.textContent='No entries yet.';return}var u=new Uint32Array(1);crypto.getRandomValues(u);var pick=u[0]%tot,acc=0,win=null;for(var i=0;i<rows.length;i++){acc+=rows[i].total;if(pick<acc){win=rows[i];break}}out.textContent='Winner: '+win.name+' ('+win.email+') with '+win.total+' of '+tot+' entries. Drawn '+new Date().toLocaleString('en-GB')+'.'};top.appendChild(dr);
+var rf=document.createElement('button');rf.className='alt';rf.textContent='Reload entries';rf.onclick=function(){GA=null;render()};top.appendChild(rf);top.appendChild(out);L.appendChild(top);
+if(!rows.length){var e=document.createElement('p');e.className='empty';e.textContent='No entries yet.';L.appendChild(e);return}
+rows.forEach(function(r){var c=document.createElement('div');c.className='card';c.style.gridTemplateColumns='1fr auto';var d=document.createElement('div'),b=document.createElement('b');b.textContent=r.name||'(no name)';d.appendChild(b);var m=document.createElement('div');m.className='meta';m.textContent=r.email+(r.amount?' · paid £'+r.amount:'');d.appendChild(m);var n=document.createElement('div');n.style.textAlign='right';n.innerHTML='<b></b><div class="meta"></div>';n.querySelector('b').textContent=r.total+(r.total===1?' entry':' entries');n.querySelector('.meta').textContent=r.paid+' paid · '+r.free+' free';c.append(d,n);L.appendChild(c)})}
 function renderEnq(L){if(!enq.length){var e=document.createElement('p');e.className='empty';e.textContent='No enquiries yet.';L.appendChild(e);return}
 enq.forEach(function(q){var c=document.createElement('div');c.className='card enq';c.style.gridTemplateColumns='1fr auto';if(q.status==='done')c.style.opacity='.55';
 var d=document.createElement('div'),h=document.createElement('b');h.textContent=q.name+(q.org?' · '+q.org:'');d.appendChild(h);

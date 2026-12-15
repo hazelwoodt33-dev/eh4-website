@@ -187,6 +187,24 @@ export default {
       return json({ ok: true }, 200, origin);
     }
 
+    // ---- Giveaway free entry (no purchase necessary): POST /giveaway
+    if (path === '/giveaway' && request.method === 'POST') {
+      if (origin && !ALLOWED.includes(origin)) return json({ error: 'Not allowed' }, 403, origin);
+      let b = {};
+      try { b = await request.json(); } catch (e) {}
+      if (b.website) return json({ ok: true }, 200, origin); // bot trap
+      const name = clean(b.name, 60), email = clean(b.email, 120).toLowerCase();
+      const want = Math.max(1, Math.min(4, Math.round(Number(b.entries) || 1)));
+      if (name.length < 2) return json({ error: 'Please add your name.' }, 400, origin);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please add a valid email address.' }, 400, origin);
+      if (b.agree !== true) return json({ error: 'Please tick to confirm you agree to the giveaway terms.' }, 400, origin);
+      const key = 'g:' + await shortId('giveaway:' + email);
+      const prev = await env.PROFILES.get(key, 'json');
+      const entries = Math.max(want, prev ? prev.entries : 0);
+      await env.PROFILES.put(key, JSON.stringify({ name, email, entries, ts: prev ? prev.ts : Date.now(), updated: Date.now() }));
+      return json({ ok: true, entries }, 200, origin);
+    }
+
     // ---- Admin (admin.html): list and approve/reject
     if (path.startsWith('/admin/')) {
       if (!isAdmin(request, env)) return json({ error: 'Wrong admin password' }, 401, origin);
@@ -225,6 +243,33 @@ export default {
         v.status = b.done ? 'done' : 'new';
         await env.PROFILES.put(key, JSON.stringify(v));
         return json({ ok: true }, 200, origin);
+      }
+      if (path === '/admin/giveaway' && request.method === 'GET') {
+        const free = [];
+        let cursor;
+        do {
+          const l = await env.PROFILES.list({ prefix: 'g:', cursor });
+          for (const k of l.keys) { const v = await env.PROFILES.get(k.name, 'json'); if (v) free.push({ name: v.name, email: v.email, entries: v.entries, ts: v.ts, route: 'free' }); }
+          cursor = l.list_complete ? null : l.cursor;
+        } while (cursor);
+        const paid = [];
+        let after = null;
+        for (let page = 0; page < 20; page++) {
+          const q = 'checkout/sessions?limit=100&status=complete' + (after ? '&starting_after=' + after : '');
+          const r = await stripe(env, 'GET', q);
+          if (!r.ok) return json({ error: 'Could not read payments from Stripe' }, 502, origin);
+          for (const s of r.data.data) {
+            const ours = (s.metadata && s.metadata.site === 'teameh4.com') || s.payment_link === PAYMENT_LINK;
+            if (!ours || s.payment_status !== 'paid') continue;
+            const amount = Math.round((s.amount_total || 0) / 100);
+            const entries = amount >= 100 ? 4 : amount >= 50 ? 3 : amount >= 25 ? 2 : amount >= 10 ? 1 : 0;
+            const cd = s.customer_details || {};
+            if (entries) paid.push({ name: cd.name || '', email: (cd.email || '').toLowerCase(), entries, amount, ts: s.created * 1000, route: 'paid' });
+          }
+          if (!r.data.has_more || !r.data.data.length) break;
+          after = r.data.data[r.data.data.length - 1].id;
+        }
+        return json({ free, paid }, 200, origin);
       }
       if (path === '/admin/decide' && request.method === 'POST') {
         let b = {};
