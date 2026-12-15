@@ -11,8 +11,8 @@ const PAYMENT_LINK = 'plink_1UmzucRrZhiX8b1OnKQdruEa';
 const ALLOWED = ['https://teameh4.com', 'https://www.teameh4.com'];
 const SITE = 'https://teameh4.com';
 const COUNTRIES = ['GB', 'IE', 'NL', 'BE', 'FR', 'DE', 'ES', 'IT', 'US', 'CA', 'AU', 'NZ'];
-const LEVELS = [[1000, 'Lead Partner'], [750, 'Podium Finish'], [500, 'Race Weekend'], [250, 'Team Kit'],
-  [100, 'On the Grid'], [50, 'Signed Up'], [25, 'Fan Club'], [10, 'Pink Flag']];
+const LEVELS = [[1000, 'Champion'], [750, 'Podium'], [500, 'Chequered Flag'], [250, 'Fastest Lap'],
+  [100, 'Overtake'], [50, 'Slipstream'], [25, 'Lights Out'], [10, 'Formation Lap']];
 const levelFor = a => (LEVELS.find(l => a >= l[0]) || LEVELS[LEVELS.length - 1])[1];
 
 function cors(origin) {
