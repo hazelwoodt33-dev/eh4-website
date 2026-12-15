@@ -18,7 +18,7 @@ button.alt{background:none;color:#fff;border-color:#ffffff44}button.bad{backgrou
 </style></head><body>
 <div class="box"><h1>Team <span>EH4</span> grid approvals</h1>
 <div id="login"><p>Enter the admin password you set in Cloudflare (ADMIN_KEY).</p><p><input id="key" type="password" autocomplete="current-password" placeholder="Admin password"> <button id="go">Open</button></p><p class="msg" id="lmsg"></p></div>
-<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button data-t="enq">£1,000+ enquiries (<span id="n-enq">0</span>)</button><button data-t="gaw">Giveaway</button><button data-t="bk">Backers &amp; rewards</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="out">Log out</button></div>
+<div id="main" hidden><div class="tabs"><button data-t="pending" class="on">Waiting (<span id="n-pending">0</span>)</button><button data-t="approved">On the grid (<span id="n-approved">0</span>)</button><button data-t="rejected">Rejected / removed (<span id="n-rejected">0</span>)</button><button data-t="enq">£1,000+ enquiries (<span id="n-enq">0</span>)</button><button data-t="gaw">Giveaway</button><button data-t="bk">Backers &amp; rewards</button><button class="alt" id="refresh">Refresh</button><button class="alt" id="talert">Send test alert</button><button class="alt" id="out">Log out</button></div>
 <p class="msg" id="msg"></p><div id="list"></div></div></div>
 <script>
 // EH4 helmet: one design, two colours, name on the side
@@ -96,6 +96,6 @@ c.append(d,acts);L.appendChild(c)})}
 $('go').onclick=function(){KEY=$('key').value.trim();try{sessionStorage.setItem('eh4k',KEY)}catch(e){}$('lmsg').textContent='';load()};
 $('key').onkeydown=function(e){if(e.key==='Enter')$('go').onclick()};
 [].forEach.call(document.querySelectorAll('.tabs [data-t]'),function(b){b.onclick=function(){tab=b.dataset.t;render()}});
-$('refresh').onclick=load;$('out').onclick=function(){KEY='';try{sessionStorage.removeItem('eh4k')}catch(e){}location.reload()};
+$('refresh').onclick=load;$('talert').onclick=function(){var b=this;b.disabled=true;$('msg').textContent='Sending test alert…';call('/admin/test-alert',{method:'POST'}).then(function(d){$('msg').textContent=d.ok?'Test alert sent to '+d.to+'. Check the inbox (and spam).':'Test alert failed: '+(d.detail||d.error||('status '+d.status))}).catch(function(e){$('msg').textContent=e.message}).then(function(){b.disabled=false})};$('out').onclick=function(){KEY='';try{sessionStorage.removeItem('eh4k')}catch(e){}location.reload()};
 if(KEY)load();
 </script></body></html>

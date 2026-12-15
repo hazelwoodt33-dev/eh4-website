@@ -71,15 +71,18 @@ async function getApproved(env) {
   return (await env.PROFILES.get('approved', 'json')) || [];
 }
 async function alert(env, subject, lines) {
-  if (!env.RESEND_API_KEY) return;
+  if (!env.RESEND_API_KEY) return { ok: false, error: 'RESEND_API_KEY is not set' };
   try {
-    await fetch('https://api.resend.com/emails', {
+    const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: env.ALERT_FROM || 'Team EH4 <onboarding@resend.dev>', to: [env.ALERT_TO || 'elijah@teameh4.com'],
         subject, text: lines.join('\n') + '\n\nReview it at https://teameh4.com/admin.html' }),
     });
-  } catch (e) {}
+    const body = await r.text();
+    if (!r.ok) console.error('Resend alert failed', r.status, body);
+    return { ok: r.ok, status: r.status, detail: r.ok ? '' : body.slice(0, 300) };
+  } catch (e) { console.error('Resend alert error', String(e)); return { ok: false, error: String(e) }; }
 }
 function isAdmin(request, env) {
   const k = request.headers.get('X-Admin-Key') || '';
@@ -261,6 +264,10 @@ export default {
         v.status = b.done ? 'done' : 'new';
         await env.PROFILES.put(key, JSON.stringify(v));
         return json({ ok: true }, 200, origin);
+      }
+      if (path === '/admin/test-alert' && request.method === 'POST') {
+        const res = await alert(env, 'Test alert from teameh4.com', ['This is a test. If you can read this, helmet and enquiry alerts are working.', 'Sent to: ' + (env.ALERT_TO || 'elijah@teameh4.com')]);
+        return json({ ...res, to: env.ALERT_TO || 'elijah@teameh4.com' }, 200, origin);
       }
       if (path === '/admin/backers' && request.method === 'GET') {
         const out = [];
