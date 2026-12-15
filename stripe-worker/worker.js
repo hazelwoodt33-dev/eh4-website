@@ -4,6 +4,10 @@
 //   STRIPE_SECRET_KEY  secret   restricted live key (rk_live_...)
 //   ADMIN_KEY          secret   a long password the family chooses, for admin.html
 //   PROFILES           KV namespace binding (stores backer helmets, names, messages)
+// Optional, for email alerts:
+//   RESEND_API_KEY     secret   API key from resend.com
+//   ALERT_TO           text     where alerts go (default elijah@teameh4.com)
+//   ALERT_FROM         text     sender (default Team EH4 <onboarding@resend.dev>)
 // No keys are stored in this file.
 
 const PRODUCT = 'prod_VodAILYQ6fRqPL';             // "Back EH4 – Elijah Hazelwood's 2027 season"
@@ -66,13 +70,25 @@ async function paidSession(env, sid) {
 async function getApproved(env) {
   return (await env.PROFILES.get('approved', 'json')) || [];
 }
+async function alert(env, subject, lines) {
+  if (!env.RESEND_API_KEY) return;
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.ALERT_FROM || 'Team EH4 <onboarding@resend.dev>', to: [env.ALERT_TO || 'elijah@teameh4.com'],
+        subject, text: lines.join('\n') + '\n\nReview it at https://teameh4.com/admin.html' }),
+    });
+  } catch (e) {}
+}
 function isAdmin(request, env) {
   const k = request.headers.get('X-Admin-Key') || '';
   return env.ADMIN_KEY && k.length >= 8 && k === env.ADMIN_KEY;
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const later = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); };
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     const path = url.pathname;
@@ -170,6 +186,7 @@ export default {
       const rec = { id: await shortId(sid), sid, name, message, c1: c1.toLowerCase(), c2: c2.toLowerCase(),
         amount: s.amount, level: s.level, ts: Date.now(), status: 'pending' };
       await env.PROFILES.put('p:' + sid, JSON.stringify(rec));
+      later(alert(env, 'New helmet to approve: ' + name, ['Name: ' + name, 'Level: ' + s.level + ' (£' + s.amount + ')', 'Colours: ' + rec.c1 + ' / ' + rec.c2, 'Message: ' + (message || '(none)')]));
       return json({ ok: true, status: 'pending' }, 200, origin);
     }
 
@@ -184,6 +201,7 @@ export default {
       if (e.name.length < 2) return json({ error: 'Please add your name.' }, 400, origin);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return json({ error: 'Please add a valid email address.' }, 400, origin);
       await env.PROFILES.put('e:' + e.ts + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(e));
+      later(alert(env, 'New partner package enquiry: ' + e.name + (e.org ? ' (' + e.org + ')' : ''), ['Name: ' + e.name, 'Organisation: ' + (e.org || '-'), 'Email: ' + e.email, 'Phone: ' + (e.phone || '-'), 'Budget: ' + e.budget, '', e.message || '(no message)']));
       return json({ ok: true }, 200, origin);
     }
 
@@ -243,6 +261,32 @@ export default {
         v.status = b.done ? 'done' : 'new';
         await env.PROFILES.put(key, JSON.stringify(v));
         return json({ ok: true }, 200, origin);
+      }
+      if (path === '/admin/backers' && request.method === 'GET') {
+        const out = [];
+        let after = null;
+        for (let page = 0; page < 20; page++) {
+          const r = await stripe(env, 'GET', 'checkout/sessions?limit=100&status=complete' + (after ? '&starting_after=' + after : ''));
+          if (!r.ok) return json({ error: 'Could not read payments from Stripe' }, 502, origin);
+          for (const s of r.data.data) {
+            const ours = (s.metadata && s.metadata.site === 'teameh4.com') || s.payment_link === PAYMENT_LINK;
+            if (!ours || s.payment_status !== 'paid') continue;
+            const amount = Math.round((s.amount_total || 0) / 100);
+            const cd = s.customer_details || {};
+            const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
+            const a = ship.address || cd.address || {};
+            const field = k => (s.custom_fields || []).find(f => f.key === k) || {};
+            const prof = await env.PROFILES.get('p:' + s.id, 'json');
+            out.push({ date: s.created * 1000, name: cd.name || '', email: cd.email || '', phone: cd.phone || '', amount, level: levelFor(amount),
+              shipName: ship.name || cd.name || '', address: [a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(', '),
+              gridName: (field('gridname').text || {}).value || '', showName: (field('showname').dropdown || {}).value || '',
+              helmet: prof ? prof.status : 'not designed', helmetName: prof ? prof.name : '' });
+          }
+          if (!r.data.has_more || !r.data.data.length) break;
+          after = r.data.data[r.data.data.length - 1].id;
+        }
+        out.sort((a, b) => a.date - b.date);
+        return json({ backers: out }, 200, origin);
       }
       if (path === '/admin/giveaway' && request.method === 'GET') {
         const free = [];
