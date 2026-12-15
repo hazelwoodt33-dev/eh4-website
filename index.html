@@ -445,8 +445,8 @@ html,body{overflow-x:clip}
 </div>
 </section>
 <section class="dark" data-bg="race">
-<span class="tag">Countdown</span><h2>First race weekend</h2>
-<p>Snetterton 300, 10–11 April 2027 (provisional)</p>
+<span class="tag">Countdown</span><h2 id="cdh">First race weekend</h2>
+<p id="cdp">Snetterton 300, 10–11 April 2027 (provisional)</p>
 <p class="big sr" id="count" aria-live="off">April 2027</p><div class="cd" id="cd" aria-hidden="true"></div>
 </section>
 
@@ -512,12 +512,23 @@ html,body{overflow-x:clip}
 <footer><svg class="logo lg" viewBox="230 697 1184 1255" role="img" aria-label="Team EH4 logo"><rect x="230" y="697" width="1184" height="1255" rx="140" fill="#0b0b0b"/><path fill="#ff6b90" d="M270 1305V870C270 797 330 737 405 737H470V1165C470 1242 408 1305 330 1305ZM1174 737C1284 737 1374 840 1374 940V1710C1374 1820 1284 1911 1174 1911ZM503 1458V1400C503 1322 570 1258 650 1258H1141V1320C1141 1397 1077 1458 1000 1458Z"/><path fill="#fff" d="M503 737H1141C1141 847 1052 937 942 937H700C591 937 503 847 503 737ZM270 1344H330C408 1344 470 1408 470 1485V1911H455C353 1911 270 1828 270 1730ZM503 1911C503 1801 590 1712 700 1712H942C1052 1712 1141 1801 1141 1911Z"/></svg><p class="big">See you on the grid.</p><p>Elijah Hazelwood Racing, Ginetta Junior Championship 2027</p><p><button class="q" id="edit">Edit photos</button></p><div id="tools" hidden><p>Photos added here show on this device only.</p></div></footer>
 
 <script>
-(function(){var el=document.getElementById('count'),t=new Date(2027,3,10);
-function tick(){var d=t-new Date();if(d<=0){el.textContent='The season is under way';return}
-el.textContent=Math.floor(d/864e5)+' days '+Math.floor(d/36e5%24)+' hrs '+Math.floor(d/6e4%60)+' min'}
-tick();setInterval(tick,30000);
-var cd=document.getElementById('cd');function box(){var d=Math.max(0,t-new Date());cd.innerHTML=[[Math.floor(d/864e5),'Days'],[Math.floor(d/36e5%24),'Hours'],[Math.floor(d/6e4%60),'Minutes'],[Math.floor(d/1e3%60),'Seconds']].map(function(x){return '<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>'}).join('')}
-if(cd){box();setInterval(box,1000)}})();
+(function(){var el=document.getElementById('count'),cd=document.getElementById('cd'),H=document.getElementById('cdh'),P=document.getElementById('cdp');
+var MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var R=[].map.call(document.querySelectorAll('.season li'),function(li,i){var d=li.querySelector('b').textContent,m=d.match(/^(\d+)\D+(\d+)\s+(\w{3})/);if(!m)return null;
+ return{n:i+1,name:li.querySelector('strong').textContent,dates:d,start:new Date(2027,MO[m[3]],+m[1],9,0),end:new Date(2027,MO[m[3]],+m[2],23,59),month:MF[MO[m[3]]],d1:m[1],d2:m[2]}}).filter(Boolean);
+function cur(){var now=new Date();for(var k=0;k<R.length;k++)if(now<=R[k].end)return R[k];return null}
+var last=null;
+function tick(){var r=cur(),now=new Date();
+ if(!r){if(last!=='end'){last='end';H.textContent='Season complete';P.textContent='That’s a wrap on the 2027 Ginetta Junior Championship. Thank you to everyone in Team EH4.';cd.style.display='none';el.textContent='Season complete'}return}
+ var live=now>=r.start;
+ var key=r.n+(live?'l':'c');if(last!==key){last=key;
+  H.textContent=live?'Race weekend now':(r.n===1?'First race weekend':'Next race weekend');
+  P.textContent='Round '+r.n+': '+r.name+', '+r.d1+'–'+r.d2+' '+r.month+' 2027 (provisional)'+(live?'. Follow along on Instagram and YouTube.':'');
+  cd.style.display=live?'none':''}
+ if(live){el.textContent='Race weekend now';return}
+ var d=r.start-now;el.textContent=Math.floor(d/864e5)+' days to go';
+ cd.innerHTML=[[Math.floor(d/864e5),'Days'],[Math.floor(d/36e5%24),'Hours'],[Math.floor(d/6e4%60),'Minutes'],[Math.floor(d/1e3%60),'Seconds']].map(function(x){return '<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>'}).join('')}
+tick();setInterval(tick,1000)})();
 (function(){
 // Family: paste your payment link here, and add each backer (with their OK) after they pay
 var PAY_LINK='';
