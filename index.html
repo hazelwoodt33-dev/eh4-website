@@ -530,12 +530,12 @@ html{scroll-padding-top:80px}
 <input id="amt" type="range" min="0" max="700" step="1" value="0" aria-label="Choose any amount from £10 to £1,000" style="width:100%;accent-color:#ff6b90">
 <p style="margin:.8rem 0"><button class="q on" data-v="10">£10</button> <button class="q" data-v="25">£25</button> <button class="q" data-v="50">£50</button> <button class="q" data-v="100">£100</button> <button class="q" data-v="250">£250</button> <button class="q" data-v="500">£500</button> <button class="q" data-v="750">£750</button> <button class="q" data-v="1000">£1,000</button></p>
 <h3 id="tier">Pink Flag</h3><p id="perk" aria-live="polite">Your name on the car.</p>
-<p style="margin-top:1rem"><a class="btn" id="give" style="background:#ff6b90;color:#0b0b0b" hidden target="_blank" rel="noopener">Donate</a><span id="soon">Donations open once Elijah’s parents add their payment link.</span></p>
+<p style="margin-top:1rem"><a class="btn" id="give" style="background:#ff6b90;color:#0b0b0b" hidden target="_blank" rel="noopener">Back EH4 with <span id="gamt">£10</span></a><span id="soon">Payments open soon.</span></p>
+<p id="gnote" hidden style="font-size:.85rem;opacity:.75;margin-top:.5rem">Secure payment by Stripe. Enter <b id="gamt2">£10</b> on the next page, and tell us the name to show on the grid.</p>
 </div>
 <div>
 <h3>The EH4 starting grid</h3><p>Every backer gets a spot on the grid.</p><div class="gridhead"><div><b>EH4 STARTING GRID</b><br><span>2027 Ginetta Junior Championship</span></div><div><strong id="gcount">0</strong><span>backers on the grid</span></div></div><ol id="slots"></ol>
 <p id="who" aria-live="polite">Scroll the grid and tap a spot.</p>
-<p><button class="q" id="demo">Show example backers</button></p>
 </div>
 </div>
 <p style="margin-top:2rem">Sponsorship enquiries are handled by Elijah’s parents. Contact details coming soon.</p>
@@ -570,7 +570,7 @@ function tick(){var r=cur(),now=new Date();
 tick();setInterval(tick,1000)})();
 (function(){
 // Family: paste your payment link here, and add each backer (with their OK) after they pay
-var PAY_LINK='';
+var PAY_LINK='https://buy.stripe.com/fZu7sNbobe4O0pY1xD9k400';
 var BACKERS=[]; // e.g. {name:'Sam T',amount:100}
 function $(i){return document.getElementById(i)}
 var tiers=[[1000,'Lead Partner','Your largest name or logo on the car, two race weekend tickets, a signed cap and picture.'],[750,'Podium Finish','Two tickets to a UK race weekend and a bigger name on the car, plus a signed cap and picture.'],[500,'Race Weekend','A ticket to a UK race weekend, plus everything from £250.'],[250,'Team Kit','A team cap, plus everything from £100.'],[100,'On the Grid','A bigger name on the car and a signed picture.'],[50,'Signed Up','A signed picture of Elijah, plus your name on the car.'],[25,'Fan Club','Your name on the car, an EH4 phone wallpaper and a shout-out on Instagram.'],[10,'Pink Flag','Your name on the car.']];
@@ -580,11 +580,12 @@ function p2a(p){var i=Math.min(6,Math.floor(p/100));return Math.round(AMTS[i]+(p
 var lastT=null;
 function set(v,fromCard,fromLine){v=Math.max(10,Math.min(1000,Math.round(v)));var t=tiers.find(function(x){return v>=x[0]});var k=AMTS.indexOf(t[0]);var pos=fromLine!=null?fromLine:a2p(v);$('amt').value=pos;$('amt').style.setProperty('--p',pos/7+'%');$('out').textContent='£'+v.toLocaleString('en-GB');var pa=document.getElementById('pamt');
 if(t!==lastT){lastT=t;$('tier').textContent=t[1];$('perk').textContent=t[2];pic(tiers.indexOf(t));document.querySelectorAll('#sponsor [data-v]').forEach(function(b){b.classList.toggle('on',+b.dataset.v===t[0])});if(!fromCard&&window.eh4Show)eh4Show(k)}
-if(pa)pa.textContent='£'+v.toLocaleString('en-GB')}
+if(pa)pa.textContent='£'+v.toLocaleString('en-GB');var ga=$('gamt'),gb=$('gamt2');if(ga)ga.textContent='£'+v.toLocaleString('en-GB');if(gb)gb.textContent='£'+v.toLocaleString('en-GB')}
 window.eh4Set=set;
 $('amt').oninput=function(){set(p2a(+this.value),false,+this.value)};
 document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){set(+b.dataset.v)}});
-if(PAY_LINK){$('give').href=PAY_LINK;$('give').hidden=false;$('soon').hidden=true}
+if(PAY_LINK){$('give').href=PAY_LINK;$('give').hidden=false;$('soon').hidden=true;$('gnote').hidden=false}
+if(/[?&]thanks=1/.test(location.search)){var ty=document.createElement('div');ty.setAttribute('role','status');ty.style.cssText='position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;background:#ff6b90;color:#0b0b0b;padding:.9rem 1.3rem;border-radius:12px;font-weight:700;max-width:92vw;text-align:center;box-shadow:0 8px 30px #0008;cursor:pointer';ty.textContent='Thank you for backing EH4! Your spot on the grid is on its way.';ty.onclick=function(){ty.remove()};document.body.appendChild(ty);setTimeout(function(){ty.remove()},9000);history.replaceState(null,'',location.pathname+location.hash)}
 var ex=false;
 function draw(list){var o=$('slots');o.textContent='';$('gcount').textContent=list.length;
 for(var i=0;i<Math.max(30,list.length);i++){(function(i){var b=list[i],l=document.createElement('li');l.tabIndex=0;if(!b)l.className='free';
@@ -594,7 +595,6 @@ var d=document.createElement('span'),nm=document.createElement('span'),sb=docume
 nm.textContent=b?b.name:'Your spot';var tr=b&&b.amount?tiers.find(function(x){return b.amount>=x[0]}):null;
 sb.textContent=b?(tr?tr[1]+' · £'+Number(b.amount).toLocaleString('en-GB'):(ex?'Example backer':'EH4 backer')):'Open grid slot';d.append(nm,sb);l.append(p,a,d);
 l.onclick=l.onkeydown=function(e){if(e&&e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;[].forEach.call(o.children,function(c){c.classList.remove('sel')});l.classList.add('sel');$('who').textContent=b?b.name+' is backer number '+(i+1)+' of '+list.length+' to help fund the season.'+(ex?' (Example)':''):'Spot number '+(i+1)+' is waiting for a backer.'};o.appendChild(l)})(i)}}
-$('demo').onclick=function(){ex=!ex;this.textContent=ex?'Hide example backers':'Show example backers';draw(ex?Array.from({length:60},function(_,i){return{name:'Backer '+String.fromCharCode(65+i%26)+(i+1)}}):BACKERS);$('who').textContent='Tap a spot to see their number.'};
 draw(BACKERS);
 var PHOTOS=[]; // e.g. {src:'data:image/jpeg;base64,...',alt:'On track'}
 PHOTOS.forEach(function(p){var i=new Image();i.src=p.src;i.alt=p.alt;i.style.width='100%';$('shots').appendChild(i)});
